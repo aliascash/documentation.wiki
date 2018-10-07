@@ -144,7 +144,7 @@ to the corresponding release tag on the Spectrecoin release section.
 ### Jenkins Buildjobs
 
 The major part of the build job configuration on Jenkins is based on a so called
-_GitHub Organizsation Scanner_. The scanner is configured with the URL to the GitHub organization
+_GitHub Organization Scanner_. The scanner is configured with the URL to the GitHub organization
 and scans all existing repositories.
 
 On each repository each branch is checked for the existence of a _Jenkinsfile_ and if found, a dedicated
