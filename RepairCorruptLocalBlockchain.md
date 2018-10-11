@@ -1,7 +1,8 @@
 # Wallet is not starting i. e. after power outage, what can I do?
 
 - Remove everything on Spectrecoin data directory except the file ```wallet.dat```.
-This is your personal wallet and must stay there.
+and (if existing) ```spectrecoin.conf```. The file ```wallet.dat```is is your personal
+wallet and must stay there.
   - Data directory Windows: ```%appdata%\Spectrecoin\```
   - Data directory Mac OSX: ```/Users/<USERNAME>/Library/Application Support/Spectrecoin/```
   - Data directory Linux: ```~/.spectrecoin/```
