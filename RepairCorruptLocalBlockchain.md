@@ -2,9 +2,9 @@
 
 - Remove everything on Spectrecoin data directory except the file ```wallet.dat```.
 This is your personal wallet and must stay there.
-  - Data directory Windows: ``````
-  - Data directory Windows: ``````
-  - Data directory Windows: ``````
+  - Data directory Windows: ```%appdata%\Spectrecoin\```
+  - Data directory Mac OSX: ```/Users/<USERNAME>/Library/Application Support/Spectrecoin/```
+  - Data directory Linux: ```~/.spectrecoin/```
 - If you have a fast internet connection a/o want to rebuild the whole chain from
 scratch, just start the wallet.
 - If you have a slow internet connection a/o want to improve startup speed, download
