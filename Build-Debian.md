@@ -52,6 +52,8 @@ apt-get install -y --no-install-recommends \
     wget
 ```
 
+The package *mc* (Midnight Commander) is there just for convenience. ;-)
+
 ### Activate testing repo
 
 This is required to compile with language level C++17, for which we need gcc7.
@@ -77,8 +79,6 @@ apt-get install -y --no-install-recommends \
     build-essential \
     g++-7
 ```
-
-The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
 See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-builder/blob/develop/Debian/Dockerfile),
 which is used to build Spectrecoin on our [Continuous Integration](https://ci.spectreproject.io/job/Spectrecoin/job/spectre/).

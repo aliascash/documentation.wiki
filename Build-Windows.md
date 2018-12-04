@@ -10,6 +10,7 @@ The following applications and tools must be installed, preferably on default pa
 * Download and install community edition of [Microsoft Visual Studio 2017](https://visualstudio.microsoft.com/downloads/)
 * Via Windows Start menu choose *Visual Studio Installer*, modify your installation
   and choose the following components to install:
+
   ![Visual Studio installer components](images/VSInstallerComponents.png)
 
 
@@ -17,6 +18,7 @@ The following applications and tools must be installed, preferably on default pa
 * Download Open Source edition of [Qt Creator](https://www.qt.io/download)
 * During installation expand version 5.9.6 on list of available versions and select
   the following entries:
+
   ![Qt installer components](images/QtCreatorComponents.png)
 
 ### Others
@@ -30,9 +32,6 @@ The following environment variables should be set:
 
 ## Build
 
-To build Spectrecoin you need to do the same steps as we do using Docker.
-The latest version can be found [here](https://github.com/spectrecoin/spectre/blob/develop/Docker/Ubuntu/Dockerfile_noUpload).
-
 * Clone the Git repository and cd into the directory
   ```
   » git clone https://github.com/spectrecoin/spectre.git
@@ -42,6 +41,7 @@ The latest version can be found [here](https://github.com/spectrecoin/spectre/bl
   compile especially on Windows. We provide prebuilt packages for all the
   libraries required to compile Spectrecoin wallet. Go ahead and download all
   the libraries from the following links:
+
   * https://github.com/spectrecoin/resources/raw/master/resources/Spectrecoin.Prebuild.libraries.win64.zip
   * https://github.com/spectrecoin/resources/raw/master/resources/Spectrecoin.QT.libraries.win64.zip
   * https://github.com/spectrecoin/resources/raw/master/resources/Spectrecoin.Tor.libraries.win64.zip
