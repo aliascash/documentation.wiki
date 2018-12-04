@@ -8,3 +8,10 @@ Here you find documentations, presentations a.s.o.
 * [How to use bootstrapped blockchain](https://github.com/spectrecoin/spectrecoin-blockchain-bootstrap/blob/master/README.md)
 * Blockchain corrupted? Wallet not starting? [How to repair!](./RepairCorruptLocalBlockchain)
 * More to be come...
+
+# How to build Spectrecoin?
+
+* [Build on Debian](./Build-Debian)
+* [Build on Fedora](./Build-Fedora)
+* [Build on Ubuntu](./Build-Ubuntu)
+* [Build on Windows](./Build-Windows)

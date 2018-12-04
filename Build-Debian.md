@@ -1,0 +1,117 @@
+# How to build Spectrecoin on Debian Stretch
+
+In the following a short description how to build spectrecoin and spectrecoind
+on Debian Stretch.
+
+## Preparing build system
+### Activate backports repo
+
+This is required for boost packages.
+
+Create file `/etc/apt/sources.list.d/stretch-backports.list` with the following
+content:
+
+```
+deb http://ftp.debian.org/debian stretch-backports main
+```
+
+### Required packages for build
+
+Update package lists and update system:
+
+```
+apt-get update -y && apt-get upgrade -y
+```
+
+Install build time dependencies. Attention, **no gcc at this point!**
+
+```
+apt-get install -y --no-install-recommends \
+    ca-certificates \
+    git \
+    less \
+    libboost1.67-all-dev \
+    libcap-dev \
+    libevent-dev \
+    libqt5webchannel5-dev \
+    libseccomp-dev \
+    libssl-dev \
+    libtool \
+    libz-dev \
+    locales \
+    make \
+    mc \
+    mingw-w64 \
+    mingw-w64-x86-64-dev \
+    openssh-client \
+    pkg-config \
+    qt5-default \
+    qtbase5-dev \
+    qttools5-dev-tools \
+    qtwebengine5-dev \
+    wget
+```
+
+### Activate testing repo
+
+This is required to compile with language level C++17, for which we need gcc7.
+
+Create file `/etc/apt/sources.list.d/testing.list` with the following
+content:
+
+```
+deb http://http.us.debian.org/debian/ testing non-free contrib main
+```
+
+### Install C++17 build tools
+
+Update package repositories and install tools. Attention, no upgrade here as
+this would also upgrade previously installed components! At the moment we need
+only the build tools from testing repo.
+
+```
+apt-get update -y
+apt-get install -y --no-install-recommends \
+    autoconf \
+    automake \
+    build-essential \
+    g++-7
+```
+
+The package *mc* (Midnight Commander) is there just for convenience. ;-)
+
+See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-builder/blob/develop/Debian/Dockerfile),
+which is used to build Spectrecoin on our [Continuous Integration](https://ci.spectreproject.io/job/Spectrecoin/job/spectre/).
+
+## Build
+
+To build Spectrecoin you need to do the same steps as we do using Docker.
+The latest version can be found [here](https://github.com/spectrecoin/spectre/blob/develop/Docker/Debian/Dockerfile_noUpload).
+
+* Clone the Git repository and cd into the directory
+  ```
+  » git clone https://github.com/spectrecoin/spectre.git
+  » cd spectre
+  ```
+* Perform the build
+  ```
+  » ./autogen.sh
+  » ./configure
+  » make
+  ```
+
+Please note that it's not possible to use configure option `--enable-gui` at the
+moment, as the Debian Stretch default Qt version is too old and the version from testing repo is
+too new. This is already addressed with issue [#33](https://github.com/spectrecoin/spectre/issues/33).
+
+The two binaries *spectre* (UI) and *spectrecoind* (daemon) can be
+found in the directory *src* afterwards.
+
+To install them, just do this:
+
+```
+cp src/spectre /usr/local/bin/spectrecoin
+cp src/spectrecoind /usr/local/bin/spectrecoind
+```
+
+Now you can use them right from the cmdline.
