@@ -22,7 +22,7 @@ sudo apt-get install -y --no-install-recommends \
 ## Go into home directory and clone Spectrecoin-sh-ui Git repository:
 ```
 cd
-git clone https://github.com/spectrecoin/spectre-rpc-sh-ui --branch improvements spectrecoin-rpc-sh-ui
+git clone https://github.com/spectrecoin/spectrecoin-sh-rpc-ui --branch improvements spectrecoin-rpc-sh-ui
 ```
 
 ## Define aliases for ui-start and daemon handling:
