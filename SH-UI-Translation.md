@@ -1,14 +1,14 @@
 # Help translating the Shell-UI to different languages
 
-The Shell-UI consists of some *.sh files, whereat some of them contains the variables
+The Shell-UI consists of some `*.sh` files, whereat some of them contains the variables
 with the user interface text snippets. The name of these files follow a naming schema,
 so that it's quite easy to add new languages. As soon as such a new language file is
 existing, the Shell-UI itself finds it and you can choose this language.
 
 (ToDo: Store the choosen language for subsequent starts of the Shell-UI)
 
-## Translation file content
-The language files contain so called key-value-pairs like the following examples:
+## Translating file content
+The language files contain so called *key-value-pairs* like the following examples:
 
 ```
 TITLE_BACK=" Spectrecoin Bash RPC Wallet Interface (${VERSION}) "
@@ -24,33 +24,33 @@ The translation task is to replace the part on the right side of the "=", the
 
 As you see, there are some special characters:
 * The first one is `${...}`, in the exampe above `${VERSION}`. These values will be
-  replace by the Shell-UI logic and so they must stay in the *value*. Changing their
-  position on the *value* is of course no problem
+  replaced by the Shell-UI logic and so they must stay in the *value*. Changing their
+  position on the *value* is of course no problem.
 * 2nd type of special characters are `\Z<number>` and `\Zn`. These two snippets must
-  always together and their functionality is to color the text in between. So with
-  `\Z4` the following text will be blue and with `\Zn` the colorization will be reset
-  back to default (black).
+  always stay together and their functionality is to modify how the text in between the
+  markers looks like. So with `\Z4` the following text will be blue and with `\Zn`
+  the colorization will be reset back to default (black).
 
 ## Translate directly via Git (preferred way!)
 It would be the easiest way to improve the translations directly on Git. To go this way,
 you need to perform the following steps:
 
-1. Create a GitHub account
+1. If not already existing, create a GitHub account
 2. Fork the Git repository [spectrecoin-sh-rpc-ui](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui)
 3. Translate with one of the following methods:
    1. Improve existing translation files by modifying the files with the naming
       schema `include/ui_content_<language>.sh`. The part `<language>` contains
       a standard short name like `en` for english or `de` for german.
-   2. Add new translations by adding new files following the same naming schema
-      as mentioned before: `include/ui_content_<language>.sh`, whereas the part
-      `<language>` must be replaced with the short name of the language like `fr`
-      for french.
+   2. Add new translations by copying an existing language file following the same
+      naming schema as mentioned before: `include/ui_content_<language>.sh`, whereas
+      the part `<language>` must be replaced with the short name of the language
+      like `fr` for french.
 4. Add the changes to the Git index with `git add include/ui_content_<language>.sh`
 5. Commit with `git commit -m "Added/improved translation for <language>`
 6. Push changes with `git push`
 
-If you're finished with your work, you should open an pull request to the upstream
-repository [spectrecoin-sh-rpc-ui](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui).
+If you're finished, you should open an pull request to the upstream repository
+[spectrecoin-sh-rpc-ui](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui).
 We can prove the pull request and if there are no issues, your work will be integrated.
 
 ## Translate manually
@@ -61,4 +61,5 @@ If you're not familiar with Git, you can just use the manual way:
 2. Copy it with a new name according to the new language, i. e. `ui_content_cz.sh` for a
    czech version.
 3. Translate the values into your choosen language.
-4. Come to our [Discord](https://discord.gg/4wRmGQs) to get in touch with the team.
+4. Come to our [Discord](https://discord.gg/4wRmGQs) to get in touch with the team for
+   further steps.
