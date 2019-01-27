@@ -31,6 +31,19 @@ As you see, there are some special characters:
   markers looks like. So with `\Z4` the following text will be blue and with `\Zn`
   the colorization will be reset back to default (black).
 
+## Hints
+The Shell-UI is not fully responsive. Some parts of the dialogs try to adapt the used
+shell size, which is measured in characters but there are still fixed sizes, especially
+for the displayed dialogs. So try to keep the translations as short as possible.
+
+In general the default shell size of 80x24 is too small and not really usable, so as
+bigger your terminal window is, than better.
+
+Another point is the used encoding. There might always be issues with the used file
+encoding vs. the used terminal settings. Actually the files are stored in UTF-8 but the
+solution with the fewest problems is the absence of special characters. So if possible,
+try to prevent them.
+
 ## Translate directly via Git (preferred way!)
 It would be the easiest way to improve the translations directly on Git. To go this way,
 you need to perform the following steps:
