@@ -1,7 +1,7 @@
 # Installation of Spectrecoin Raspberry Pi Image
 
 - Download latest Raspi image from [Spectrecoin release area](https://github.com/spectrecoin/spectre/releases).
-At the moment this is version [2.1.0](https://github.com/spectrecoin/spectre/releases/download/2.1.0/Spectrecoin-2.1.0-RaspbianLight.zip).
+At the moment this is version [2.2.2](https://github.com/spectrecoin/spectre/releases/download/2.2.2/Spectrecoin-2.2.2-86e9b92-RaspbianLight.zip).
 - Use a tool like [Etcher](https://etcher.io/) to flash the image to an SD card
 - Put SD card into your RaspberryPi and boot it up
 - Login to your Raspi using ssh and a tool like [PuTTY](https://www.putty.org/) or
