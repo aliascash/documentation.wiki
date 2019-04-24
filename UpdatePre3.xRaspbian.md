@@ -25,6 +25,10 @@ version. The following snippet performs these steps:
 * Clone Shell-UI Git repository
 * Create alias `update-ui` for easy update of the Shell-UI itself
 
+On the following lines the ` $ ` marks the command prompt. Everything after this character
+must be entered on exactly *one* line and executed this way. So there are 6 commands
+to execute:
+
 ```
 $ cd ~
 $ ui_folder=$(find ~/ -name "spectrecoin*-ui" -type d | cut -d "/" -f4)
