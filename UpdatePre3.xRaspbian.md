@@ -18,10 +18,12 @@ Now switch the shell-ui to the direct Git version. The Spectrecoin wallet itself
 is not touched in these steps, only the Shell-UI will be replaced with the Git
 version. The following snippet performs these steps:
 
-* Determine name of Shell-UI installation folder
+* Determine name of Shell-UI installation folder, as there was a change during
+  development.
 * Create backup of the existing installation
 * Install Git
 * Clone Shell-UI Git repository
+* Create alias `update-ui` for easy update of the Shell-UI itself
 
 ```
 $ cd ~
@@ -29,14 +31,15 @@ $ ui_folder=$(find ~/ -name "spectrecoin*-ui" -type d | cut -d "/" -f4)
 $ mv ${ui_folder} ${ui_folder}_
 $ sudo apt-get install -y git
 $ git clone https://github.com/spectrecoin/spectrecoin-sh-rpc-ui.git ${ui_folder}
+$ echo "alias update-ui='cd ~/${ui_folder} ; git reset --hard HEAD ; git pull ; cd -'" >> ~/.bash_aliases
 ```
 
 ## Further Shell-UI updates
 
-Now you can update the UI itself anytime with the following cmd:
+After the next login you can update the Shell-UI itself anytime with the following cmd:
 
 ```
-$ cd ~/spectre-rpc-sh-ui ; git reset --hard HEAD ; git pull ; cd -
+$ update-ui
 ```
 
 ## Further system updates
