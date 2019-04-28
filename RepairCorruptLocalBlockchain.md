@@ -48,13 +48,12 @@ In this case the used account is named `spectre`. On the Raspberry Pi it might b
   with a readable timestamp. So with the next start of the daemon, a new log file will
   be created.
 - Download bootstrapped blockchain using the proper download URL from our Github release
-  area. For the bootstrap from 2019-02-28 the cmd looks like this:
+  area. For the bootstrap from 2019-04-28 the cmd looks like this:
   ```
-  » wget https://github.com/spectrecoin/spectre/releases/download/2.2.2/Spectrecoin-Blockchain-2019-02-28.zip
+  » wget https://github.com/spectrecoin/spectre/releases/download/3.0.8/Spectrecoin-Blockchain-v3-2019-04-28.zip
   ...
-  Spectrecoin-Blockchain-2019-02-28.zip              100%[=======================================>] 698.78M  17.8MB/s    in 46s
+  Spectrecoin-Blockchain-2019-04-28.zip              100%[=======================================>] 698.78M  17.8MB/s    in 46s
   ...
-  2019-04-06 16:12:25 (15.2 MB/s) - 'Spectrecoin-Blockchain-2019-02-28.zip' saved [732728137/732728137]
   ```
 
 - Cleanup Spectrecoin working directory by removing all files there except `wallet.dat` and
