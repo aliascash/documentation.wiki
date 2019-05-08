@@ -2,6 +2,7 @@
 
 Here you find documentations, presentations a.s.o.
 
+* [Use Spectrecoin Docker image](./UseSpectrecoinDockerimage)
 * [Install Spectrecoin Raspberry Pi Image](./SetupRaspberryPi)
 * [Install Shell-UI on existing Raspbian system](./SH-UI-OnExistingRaspbian)
 * [Update pre 3.x Spectrecoin Raspbian image](./UpdatePre3.xRaspbian)
