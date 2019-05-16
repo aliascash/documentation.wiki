@@ -18,6 +18,10 @@ Here you find documentations, presentations a.s.o.
 * [Build on Ubuntu](./Build-Ubuntu)
 * [Build on Windows](./Build-Windows)
 
+# How to install Spectrecoin?
+
+* [Install on Ubuntu](./Install-Ubuntu)
+
 # Behind the scenes
 
 * [Spectrecoin Continuous Integration](./ContinuousIntegration) ([PDF-Version](./SpectrecoinContinuousIntegration.pdf))
