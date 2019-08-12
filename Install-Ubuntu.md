@@ -36,20 +36,20 @@ which is used to build Spectrecoin on our [Continuous Integration](https://ci.sp
 
 ## Install Spectrecoin binaries
 
-To install the two binaries *spectrecoin* (UI) and *spectrecoind* (daemon) 
-from [download](https://github.com/spectrecoin/spectre/releases/latest)
-just extract the downloaded archive on the filesystem root. The archive 
-contains the proper directory structure, so the binaries will be located 
-below `/usr/local/bin/`. Please note to update the used download URL with 
+To install the two binaries *spectrecoin* (UI) and *spectrecoind* (daemon)
+from [download](https://spectreproject.io/index.html#downloads)
+just extract the downloaded archive on the filesystem root. The archive
+contains the proper directory structure, so the binaries will be located
+below `/usr/local/bin/`. Please note to update the used download URL with
 the current download URL!
 
 Here are the steps to do:
 
 ```
 cd /tmp/
-wget https://github.com/spectrecoin/spectre/releases/download/3.0.9/Spectrecoin-3.0.9-4774066e-Ubuntu.tgz
+wget https://github.com/spectrecoin/spectre/releases/download/3.0.14/Spectrecoin-3.0.14-73b56ca0-Ubuntu.tgz
 cd /
-sudo tar xzf /tmp/Spectrecoin-3.0.9-4774066e-Ubuntu.tgz
+sudo tar xzf /tmp/Spectrecoin-3.0.14-73b56ca0-Ubuntu.tgz
 ```
 
 ## Start UI wallet

@@ -47,12 +47,14 @@ In this case the used account is named `spectre`. On the Raspberry Pi it might b
   This will move the debug log to your home directory with a name which is prefixed
   with a readable timestamp. So with the next start of the daemon, a new log file will
   be created.
-- Download bootstrapped blockchain using the proper download URL from our Github release
-  area. For the bootstrap from 2019-04-28 the cmd looks like this:
+- Download bootstrapped blockchain using the proper download URL from our
+  [download area](https://spectreproject.io/index.html#downloads). Easiest way is to
+  right-click and copy the link and paste it after `wget` command. For the bootstrap
+  from 2019-08-02 the cmd looks like this:
   ```
-  » wget https://github.com/spectrecoin/spectre/releases/download/3.0.8/Spectrecoin-Blockchain-v3-2019-04-28.zip
+  » wget https://github.com/spectrecoin/spectre/releases/download/3.0.14/Spectrecoin-Blockchain-v3-2019-08-02.zip
   ...
-  Spectrecoin-Blockchain-2019-04-28.zip              100%[=======================================>] 698.78M  17.8MB/s    in 46s
+  Spectrecoin-Blockchain-2019-08-02.zip              100%[=======================================>] 698.78M  17.8MB/s    in 46s
   ...
   ```
 
@@ -70,7 +72,7 @@ In this case the used account is named `spectre`. On the Raspberry Pi it might b
 - Extract bootstrap archive into Spectrecoind working directory:
   ```
   » cd ~/.spectrecoind
-  » unzip ../Spectrecoin-Blockchain-2019-02-28.zip
+  » unzip ../Spectrecoin-Blockchain-2019-08-02.zip
   ```
   This will extract the required content. Afterwards the directory looks like this:
   ```
@@ -88,7 +90,7 @@ was generated.
 
 If everything works as expected, the downloaded bootstrap archive can be removed:
 ```
-rm -f ~/Spectrecoin-Blockchain-2019-02-28.zip
+rm -f ~/Spectrecoin-Blockchain-2019-08-02.zip
 ```
 
 Happy staking!
