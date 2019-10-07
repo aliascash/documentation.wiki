@@ -10,7 +10,7 @@ wallet and must stay there.
 scratch, just start the wallet.
 - If you have a slow internet connection a/o want to improve startup speed, download
 bootstrapped blockchain archive from Spectrecoin release area and extract it right
-into Spectrecoin data directory. Details are documented [right there](https://github.com/spectrecoin/spectrecoin-blockchain-bootstrap/blob/master/README.md).
+into Spectrecoin data directory. Details are documented [right there](https://github.com/spectrecoin/spectrecoin-blockchain-bootstrap-v3/blob/master/README.md).
 
 ## Example repair steps for Linux
 
