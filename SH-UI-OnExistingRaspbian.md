@@ -2,6 +2,13 @@
 
 ## Install dependencies:
 ```
+# Debian Stretch:
+#boostVersion=1.62.0
+#libEventVersion=2.0-5
+# Debian Buster:
+boostVersion=1.67.0
+libEventVersion=2.1-6
+
 sudo apt-get update && sudo apt-get upgrade
 sudo apt-get install -y --no-install-recommends \
     bc \
@@ -9,13 +16,14 @@ sudo apt-get install -y --no-install-recommends \
     dialog \
     git \
     mc \
-    libboost-chrono1.67.0 \
-    libboost-filesystem1.67.0 \
-    libboost-program-options1.67.0 \
-    libboost-thread1.67.0 \
-    libevent-2.1-6 \
+    libboost-chrono${boostVersion} \
+    libboost-filesystem${boostVersion} \
+    libboost-program-options${boostVersion} \
+    libboost-thread${boostVersion} \
+    libevent-${libEventVersion} \
     libtool \
     libseccomp2 \
+    tor \
     wget
 ```
 
