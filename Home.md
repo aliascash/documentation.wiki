@@ -6,7 +6,7 @@ Here you find documentations, presentations a.s.o.
 * [Install Spectrecoin Raspberry Pi Image](./SetupRaspberryPi)
 * [Install Shell-UI on existing Raspbian system](./SH-UI-OnExistingRaspbian)
 * [Update pre 3.x Spectrecoin Raspbian image](./UpdatePre3.xRaspbian)
-* [How to use bootstrapped blockchain](https://github.com/spectrecoin/spectrecoin-blockchain-bootstrap-v3/blob/master/README.md)
+* [How to use bootstrapped blockchain](https://github.com/spectrecoin/spectrecoin-blockchain-bootstrap-v4/blob/master/README.md)
 * Blockchain corrupted? Wallet not starting? [How to repair!](./RepairCorruptLocalBlockchain)
 * Fluent in a different language? [Help translate Shell-UI](./SH-UI-Translation)!
 * More to be come...

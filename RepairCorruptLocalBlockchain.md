@@ -10,7 +10,7 @@ wallet and must stay there.
 scratch, just start the wallet.
 - If you have a slow internet connection a/o want to improve startup speed, download
 bootstrapped blockchain archive from Spectrecoin release area and extract it right
-into Spectrecoin data directory. Details are documented [right there](https://github.com/spectrecoin/spectrecoin-blockchain-bootstrap-v3/blob/master/README.md).
+into Spectrecoin data directory. Details are documented [right there](https://github.com/spectrecoin/spectrecoin-blockchain-bootstrap-v4/blob/master/README.md).
 
 ## Example repair steps for Linux
 
@@ -52,9 +52,9 @@ In this case the used account is named `spectre`. On the Raspberry Pi it might b
   right-click and copy the link and paste it after `wget` command. For the bootstrap
   from 2019-08-02 the cmd looks like this:
   ```
-  » wget https://github.com/spectrecoin/spectre/releases/download/3.0.14/Spectrecoin-Blockchain-v3-2019-08-02.zip
+  » wget https://github.com/spectrecoin/spectre/releases/download/4.1.0/Spectrecoin-Blockchain-v4-2020-02-09.zip
   ...
-  Spectrecoin-Blockchain-2019-08-02.zip              100%[=======================================>] 698.78M  17.8MB/s    in 46s
+  Spectrecoin-Blockchain-v4-2020-02-09.zip           100%[=======================================>] 698.78M  17.8MB/s    in 46s
   ...
   ```
 
@@ -72,7 +72,7 @@ In this case the used account is named `spectre`. On the Raspberry Pi it might b
 - Extract bootstrap archive into Spectrecoind working directory:
   ```
   » cd ~/.spectrecoind
-  » unzip ../Spectrecoin-Blockchain-2019-08-02.zip
+  » unzip ../Spectrecoin-Blockchain-v4-2020-02-09.zip
   ```
   This will extract the required content. Afterwards the directory looks like this:
   ```
@@ -90,7 +90,7 @@ was generated.
 
 If everything works as expected, the downloaded bootstrap archive can be removed:
 ```
-rm -f ~/Spectrecoin-Blockchain-2019-08-02.zip
+rm -f ~/Spectrecoin-Blockchain-v4-2020-02-09.zip
 ```
 
 Happy staking!
