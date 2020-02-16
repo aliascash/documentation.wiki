@@ -46,7 +46,7 @@ apt-get install -y --no-install-recommends \
 
 The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
-See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-builder/blob/develop/Ubuntu/Dockerfile),
+See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-builder/blob/develop/Ubuntu/Dockerfile_18_04),
 which is used to build Spectrecoin on our [Continuous Integration](https://ci.spectreproject.io/job/Spectrecoin/job/spectre/).
 
 ## Build

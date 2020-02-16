@@ -31,7 +31,7 @@ sudo apt-get install -y --no-install-recommends \
     wget
 ```
 
-See up2date list of runtime dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-base/blob/develop/Ubuntu/Dockerfile),
+See up2date list of runtime dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-base/blob/develop/Ubuntu/Dockerfile_18_04),
 which is used to build Spectrecoin on our [Continuous Integration](https://ci.spectreproject.io/job/Spectrecoin/job/spectre/).
 
 ## Install Spectrecoin binaries
@@ -47,9 +47,9 @@ Here are the steps to do:
 
 ```
 cd /tmp/
-wget https://github.com/spectrecoin/spectre/releases/download/3.0.14/Spectrecoin-3.0.14-73b56ca0-Ubuntu.tgz
+wget https://github.com/spectrecoin/spectre/releases/download/4.1.0/Spectrecoin-4.1.0-8d027257-Ubuntu-18-04.tgz
 cd /
-sudo tar xzf /tmp/Spectrecoin-3.0.14-73b56ca0-Ubuntu.tgz
+sudo tar xzf /tmp/Spectrecoin-4.1.0-8d027257-Ubuntu-18-04.tgz
 ```
 
 ## Start UI wallet
