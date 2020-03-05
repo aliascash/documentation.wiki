@@ -52,9 +52,9 @@ In this case the used account is named `spectre`. On the Raspberry Pi it might b
   right-click and copy the link and paste it after `wget` command. For the bootstrap
   from 2019-08-02 the cmd looks like this:
   ```
-  » wget https://github.com/spectrecoin/spectre/releases/download/4.1.0/Spectrecoin-Blockchain-v4-2020-02-09.zip
+  » wget https://download.spectreproject.io/files/bootstrap/BootstrapChain.zip
   ...
-  Spectrecoin-Blockchain-v4-2020-02-09.zip           100%[=======================================>] 698.78M  17.8MB/s    in 46s
+  BootstrapChain.zip           100%[=======================================>] 698.78M  17.8MB/s    in 46s
   ...
   ```
 
@@ -72,7 +72,7 @@ In this case the used account is named `spectre`. On the Raspberry Pi it might b
 - Extract bootstrap archive into Spectrecoind working directory:
   ```
   » cd ~/.spectrecoind
-  » unzip ../Spectrecoin-Blockchain-v4-2020-02-09.zip
+  » unzip ../BootstrapChain.zip
   ```
   This will extract the required content. Afterwards the directory looks like this:
   ```
@@ -90,7 +90,7 @@ was generated.
 
 If everything works as expected, the downloaded bootstrap archive can be removed:
 ```
-rm -f ~/Spectrecoin-Blockchain-v4-2020-02-09.zip
+rm -f ~/BootstrapChain.zip
 ```
 
 Happy staking!
