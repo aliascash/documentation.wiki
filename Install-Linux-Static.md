@@ -231,7 +231,23 @@ Warning: =============================================================
 Info   : Press return to continue
 ```
 
-After pressing return the Shell-UI will start together with the initial
-start of the Spectrecoin daemon.
+After pressing `Return` the Shell-UI will start together with the initial
+start of the Spectrecoin daemon. This initial start might take some time
+as the daemon must catch up the time difference since bootstrap creation.
+
+## Some words regarding `wallet.dat`
+You might stop the wallet now using the corresponding option during exit
+of the Shell-UI or using the alias `wallet-stop` on the cmdline and
+install your existing `wallet.dat` file.
+
+At the moment it's not possible to use seed words on Shell-UI, so if you
+need to create a wallet using your seedwords, you need to copy your
+`wallet.dat` from a different machine, where you could use the Spectrecoin
+wallet with the Qt-UI.
+
+If you're walking through this guide on a Linux machine with already
+installed graphical user interface, you could just start the graphical
+Spectrecoin wallet by typing `spectrecoin` on a terminal. There you can
+also use the seedwords feature to re-generate your `wallet.dat` file.
 
 Happy staking! :-)
