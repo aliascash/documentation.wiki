@@ -20,7 +20,8 @@ Here you find documentations, presentations a.s.o.
 
 # How to install Spectrecoin?
 
-* [Install on Ubuntu](./Install-Ubuntu)
+* [Install on Ubuntu 18.04](./Install-Ubuntu-18.04)
+* [Install on Ubuntu 19.10](./Install-Ubuntu-19.10)
 
 # Behind the scenes
 
