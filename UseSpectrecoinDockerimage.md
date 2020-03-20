@@ -92,22 +92,22 @@ bash-5.0# cd spectrecoin
 bash-5.0# apk add git dialog bc curl ncurses
 bash-5.0# git clone https://github.com/spectrecoin/spectrecoin-sh-rpc-ui.git
 bash-5.0# mkdir .spectrecoin
-bash-5.0# sed "s/^rpcconnect=.*$/rpcconnect=IP_OF_DOCKER_HOST/g" \
-    spectrecoin-sh-rpc-ui/sample_config_daemon/spectrecoin.conf > .spectrecoin/spectrecoin.conf
+bash-5.0# sed "s/^rpcconnect=.*$/rpcconnect=IP_OF_DOCKER_HOST/g" spectrecoin-sh-rpc-ui/sample_config_daemon/spectrecoin.conf > .spectrecoin/spectrecoin.conf
 bash-5.0# echo "printtoconsole=1" >> .spectrecoin/spectrecoin.conf
+bash-5.0# echo "disablewallet=1" >> .spectrecoin/spectrecoin.conf
 ```
 
 ### Initial data
 
 The next step will be to copy `wallet.dat` and optionally the content of bootstrap archive right
-into the folder `/root/.spectrecoin/`.
+into the folder `/spectrecoin/.spectrecoin/`.
 
 #### Copy `wallet.dat` using scp tool
 
 Your `wallet.dat` and the blockchain bootstrap data can be copied from a different machine using
-an scp tool like [WinSCP](https://winscp.net/eng/index.php) right into the folder `/root/.spectrecoin`.
+an scp tool like [WinSCP](https://winscp.net/eng/index.php) right into the folder `/spectrecoin/.spectrecoin`.
 
-#### Copy `wallet.dat` from host using Docker
+#### Copy `wallet.dat` from Docker host using Docker
 
 If `wallet.dat` is already on the same machine where the container is running, it can be copied
 into the data volume with docker itself.
@@ -186,10 +186,10 @@ The ssh container is only required at this point and can be stopped:
 $ docker stop spectrecoin-data
 ```
 
-Because of the used option `--rm` the container will be removed right after the stop.
-This will not have any influence on the used volume. If you want to let the container
-stay in place but only stop it, just instantiate it as written above but ommit the
-`--rm` option.
+Because of the used option `--rm` during container creation (see above) the container
+will be removed right after the stop. This will not have any influence on the used
+volume. If you want to let the container stay in place but only stop it, just
+instantiate it as written above but ommit the `--rm` option.
 
 
 
@@ -210,14 +210,14 @@ $ docker run \
     spectreproject/docker-spectrecoind:<version>
 ```
 
-
-
-## Windows
-
-Tbd...
-
+All other entries on the config file will be created with default values.
 
 
 ## Synology
+
+Tbd but more or less the same steps as above regarding container configuration.
+
+
+## Windows
 
 Tbd...
