@@ -94,6 +94,8 @@ bash-5.0# mkdir .spectrecoin
 bash-5.0# sed "s/^rpcconnect=.*$/rpcconnect=IP_OF_DOCKER_HOST/g" spectrecoin-sh-rpc-ui/sample_config_daemon/spectrecoin.conf > .spectrecoin/spectrecoin.conf
 bash-5.0# echo "printtoconsole=1" >> .spectrecoin/spectrecoin.conf
 bash-5.0# echo "disablewallet=1" >> .spectrecoin/spectrecoin.conf
+bash-5.0# cd
+bash-5.0# ln -s /spectrecoin/.spectrecoin/ .spectrecoin
 ```
 
 ### Initial data
