@@ -33,20 +33,20 @@ To be on the safe side, the suggestion is to use a defined version instead of la
 
 ### Prepare data storage
 
-Now we need to prepare the data storage. This is
-the location where you put your `wallet.dat` and where the blockchain data etc. is stored.
+Now we need to prepare the data storage. This is the location where you
+put your `wallet.dat`, where the blockchain data etc. is stored and where
+the [Shell-UI](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui)
+resided. The Shell-UI could be used for easy administration of your wallet
+using `ssh`.
 
-To do so it is recommended to use a so called `Docker Volume`. This is some kind of a data store which is
-reusable during subsequent (re-)starts of new Docker containers.
+To do so it is recommended to use a so called `Docker Volume`. This is
+some kind of a data store which is reusable during subsequent (re-)starts
+of new Docker containers.
 
-Additionally we will create a 2nd volume, which will contain the [Shell-UI](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui)
-for easy administration of your wallet using `ssh`.
-
-Create empty volumes with these commands:
+Create empty volume with this command:
 
 ```
 $ docker volume create spectrecoin-data
-$ docker volume create spectrecoin-shell-ui
 ```
 
 
@@ -59,7 +59,7 @@ We will use another [Docker image with activated SSH](https://hub.docker.com/r/h
 and mount the created volume to this container. So we're able to copy `wallet.dat` and bootstrap
 blockchain into the volume.
 
-Pull the image and start it with mounted volumes using these commands  
+Pull the image and start it with mounted volume using these commands
 (and change the given root password to a different password!):
 
 ```
@@ -69,34 +69,51 @@ $ docker run \
     --rm \
     --publish=1337:22 \
     --env ROOT_PASSWORD=MyRootPW123 \
-    -v spectrecoin-data:/root/.spectrecoin \
-    -v spectrecoin-shell-ui:/root/spectrecoin-sh-rpc-ui \
+    -v spectrecoin-data:/spectrecoin \
     -d \
     hermsi/alpine-sshd
 ```
 
-Now we have a running Docker container, which can be accessed on port 1337 using ssh. On the home
-directory of root will be the two folders `.spectrecoin` and `spectrecoin-sh-rpc-ui`, which will
-be used later. These two folders are in fact the previously created Docker volumes
-`spectrecoin-data` and `spectrecoin-shell-ui`.
+Now we have a running Docker container, which can be accessed on port 1337 using ssh.
+
+### Prepare Shell-UI
+
+Now we need to install the Shell-UI. To do so, you can go into the container from the host
+system using docker itself or you can ssh into the container. Up to you. ;-)
+
+The following example used docker. Please perform the following commands. Two important
+hints for now:
+* Replace `IP_OF_DOCKER_HOST` with the IP of the machine on which your Spectrecoin Docker image is running
+* To prevent errors, you better copy and paste the commands ;-)
+
+```
+# docker exec -it spectrecoin-data /bin/bash
+bash-5.0# cd spectrecoin
+bash-5.0# apk add git dialog bc curl ncurses
+bash-5.0# git clone https://github.com/spectrecoin/spectrecoin-sh-rpc-ui.git
+bash-5.0# mkdir .spectrecoin
+bash-5.0# sed "s/^rpcconnect=.*$/rpcconnect=IP_OF_DOCKER_HOST/g" \
+    spectrecoin-sh-rpc-ui/sample_config_daemon/spectrecoin.conf > .spectrecoin/spectrecoin.conf
+bash-5.0# echo "printtoconsole=1" >> .spectrecoin/spectrecoin.conf
+```
 
 ### Initial data
 
 The next step will be to copy `wallet.dat` and optionally the content of bootstrap archive right
 into the folder `/root/.spectrecoin/`.
 
-#### Copy `wallet.dat`
+#### Copy `wallet.dat` using scp tool
 
 Your `wallet.dat` and the blockchain bootstrap data can be copied from a different machine using
 an scp tool like [WinSCP](https://winscp.net/eng/index.php) right into the folder `/root/.spectrecoin`.
 
-#### Copy from host using Docker
+#### Copy `wallet.dat` from host using Docker
 
 If `wallet.dat` is already on the same machine where the container is running, it can be copied
 into the data volume with docker itself.
 
 ```
-$ docker cp wallet.dat spectrecoin-data:/root/.spectrecoin/
+$ docker cp wallet.dat spectrecoin-data:/spectrecoin/.spectrecoin/
 ```
 
 
@@ -106,73 +123,92 @@ Download latest [bootstrap archive](https://download.spectreproject.io/files/boo
 and extract it. Afterwards copy the file `blk0001.dat` as well as the whole folder `txleveldb` into the volume.
 
 ```
-$ docker cp blk0001.dat spectrecoin-data:/root/.spectrecoin/
-$ docker cp txleveldb spectrecoin-data:/root/.spectrecoin/
+$ mkdir -p Bootstrap/extracted
+$ cd Bootstrap
+$ wget https://download.spectreproject.io/files/bootstrap/BootstrapChain.zip
+$ cd extracted
+$ unzip ../BootstrapChain.zip
+$ docker cp blk0001.dat spectrecoin-data:/spectrecoin/.spectrecoin/
+$ docker cp txleveldb spectrecoin-data:/spectrecoin/.spectrecoin/
+$ cd ..
+$ rm -rf extracted
 ```
 
 After this step the data volume is ready to be used with the Spectrecoin image.
 
-### Prepare Shell-UI
 
-Now we need to install the Shell-UI. To do so, you can go into the container from the host
-system using docker itself or you can ssh into the container. Up to you. ;-)
+## Start Spectrecoin Docker image
 
-The following example used docker. Please perform the following commands:
+Now everything is prepared to run Spectrecoin!
+
+Perform these command to start the Spectrecoin Docker image with mounted
+data volume:
 
 ```
-# docker exec -it spectrecoin-data /bin/ash
-root@12345678# apk add git dialog bc bash curl
-root@12345678# cd /root/spectrecoin-sh-rpc-ui
-root@12345678# git clone https://github.com/spectrecoin/spectrecoin-sh-rpc-ui.git .
+# docker run \
+    --name=spectrecoin \
+    -v spectrecoin-data:/spectrecoin/ \
+    -p 8332:8332 \
+    -d \
+    spectreproject/docker-spectrecoind:<version>
 ```
 
-Don't forget the `.` at the end of the last command!
-.  
-.  
-.  
-.  
-.  
-.  
-.  
-.  
-More to come...
+## Use the Shell-UI
+
+To use the Shell-UI you either need to ssh into the data-container or connect
+directly into it from the Docker host. As above always used, that would be
+like this:
+
+```
+# docker exec -it spectrecoin-data /bin/bash
+bash-5.0#
+```
+
+Now you're on the cmdline on the running data container and you can use the
+Shell-UI from here.
+
+Hint: Use Tab-completion here! Just type the first one or two letters
+and push Tab to complete the rest.
+
+```
+bash-5.0# /spectrecoin/spectrecoin-sh-rpc-ui/spectrecoin_rpc_ui.sh
+```
+
+Please keep in mind that the real Spectrecoin daemon is running on the other
+container and the Shell-UI is accessing it using `curl`.
+
 
 ### Stop ssh container
 
-The ssh container is no longer required at this point and can be stopped:
+The ssh container is only required at this point and can be stopped:
 
 ```
 $ docker stop spectrecoin-data
 ```
 
 Because of the used option `--rm` the container will be removed right after the stop.
-This will not have any influence on the used volume. It will stay in place, ready to
-be used with as it is prepared with your `wallet.dat` file and the bootstrap data.
+This will not have any influence on the used volume. If you want to let the container
+stay in place but only stop it, just instantiate it as written above but ommit the
+`--rm` option.
 
 
 
-### Start Spectrecoin Docker image with data volume
+### Additional environment vars
 
-To start the Spectrecoin container and use the created data volume, issue the
-following command:
+As long as no `spectrecoin.conf` is existing on the data volume, you can start
+the Spectrecoin image with two additional options to set the RPC user and RPC
+password.
 
 ```
 $ docker run \
     --name=spectrecoin \
-    -p 8333:8333 \
-    -p 127.0.0.1:8332:8332 \
+    -p 8332:8332 \
     -e RPCUSER=mysecretrpcuser \
     -e RPCPASSWORD=mysecretrpcpassword \
     -v spectrecoin-data:/spectrecoin \
     -d \
     spectreproject/docker-spectrecoind:<version>
 ```
-
-
-
-### Connect with Shell-UI
-
-tbd
 
 
 
