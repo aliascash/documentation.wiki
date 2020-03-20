@@ -4,6 +4,13 @@ The following sections describe how to use the ready-to-run Spectrecoin Docker i
 
 ## Linux
 
+### Overview
+
+The following description will guide you through the setup of *Spectrecoin* as a
+Docker image. Beside the pure *Spectrecoin* image we will setup a second Image
+with our *Shell-UI* for easy usage of the *Spectrecoin* wallet using ssh.
+
+
 ### Installing Docker-CE
 
 To use our Docker image on a Linux system, you need to install Docker as the one and only Requirement. Because
@@ -13,9 +20,9 @@ on the navigation on the left.
 
 
 
-### Pull spectrecoind Docker image
+### Get Spectrecoin Docker image
 
-You can download the desired version of the image using the following command:
+You can download (pull) the desired version of the image using the following command:
 
 ```
 $ docker pull spectreproject/docker-spectrecoind:<version>
@@ -23,11 +30,11 @@ $ docker pull spectreproject/docker-spectrecoind:<version>
 
 Please replace `version` with the version you like to run. The available versions are visible on the
 [corresponding project on DockerHub](https://cloud.docker.com/u/spectreproject/repository/docker/spectreproject/docker-spectrecoind).
-If you use `latest`, you will always use the bleeding edge version, as with `docker pull ...` the
+If you use *latest*, you will always use the bleeding edge version, as with `docker pull ...` the
 lastest version will be pulled. If you define a dedicated version, you will stay on that particular
 version until you manually change the used version to a new one.
 
-To be on the safe side, the suggestion is to use a defined version instead of latest.
+To be on the safe side, the suggestion is to *use a defined version* instead of *latest*.
 
 
 
@@ -36,21 +43,21 @@ To be on the safe side, the suggestion is to use a defined version instead of la
 Now we need to prepare the data storage. This is the location where you
 put your `wallet.dat`, where the blockchain data etc. is stored and where
 the [Shell-UI](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui)
-resided. The Shell-UI could be used for easy administration of your wallet
+resides. The Shell-UI could be used for easy administration of your wallet
 using `ssh`.
 
 To do so it is recommended to use a so called `Docker Volume`. This is
 some kind of a data store which is reusable during subsequent (re-)starts
 of new Docker containers.
 
-Create empty volume with this command:
+Create an empty volume with this command:
 
 ```
 $ docker volume create spectrecoin-data
 ```
 
 
-### Prepare Docker volumes
+### Prepare Docker volume
 
 To put your `wallet.dat` file and even the bootstrap blockchain data into the volume as well as install
 the Shell-UI, we need to perform the next steps.
@@ -59,8 +66,10 @@ We will use another [Docker image with activated SSH](https://hub.docker.com/r/h
 and mount the created volume to this container. So we're able to copy `wallet.dat` and bootstrap
 blockchain into the volume.
 
-Pull the image and start it with mounted volume using these commands
-(and change the given root password to a different password!):
+Pull the image and start it with mounted volume using these commands. Some hints:
+* Change the given root password to a different one
+* You might also change the mapped port from 1337 as in the example below to a different value.
+  This is the port you need to use for ssh access later.
 
 ```
 $ docker pull hermsi/alpine-sshd
@@ -73,14 +82,16 @@ $ docker run \
     hermsi/alpine-sshd
 ```
 
-Now we have a running Docker container, which can be accessed on port 1337 using ssh.
+The first Docker container is running now and can be accessed on port 1337 using ssh.
+
+
 
 ### Prepare Shell-UI
 
 Now we need to install the Shell-UI. To do so, you can go into the container from the host
-system using docker itself or you can ssh into the container. Up to you. ;-)
+system using docker itself or you can just ssh into the container. Up to you. ;-)
 
-The following example used docker. Please perform the following commands. Two important
+The following example uses docker. Please perform the following commands. Two important
 hints for now:
 * Replace `IP_OF_DOCKER_HOST` with the IP of the machine on which your Spectrecoin Docker image is running
 * To prevent errors, you better copy and paste the commands ;-)
@@ -100,8 +111,14 @@ bash-5.0# ln -s /spectrecoin/.spectrecoin/ .spectrecoin
 
 ### Initial data
 
-The next step will be to copy `wallet.dat` and optionally the content of bootstrap archive right
-into the folder `/spectrecoin/.spectrecoin/`.
+In the next step we copy your `wallet.dat` and optionally the content of bootstrap archive right
+into the folder `/spectrecoin/.spectrecoin/`. If you don't have a wallet.dat right now, the
+Spectrecoin daemon will create one.
+
+**But be warned: At the moment the usage of seed words is not possible if
+using our Docker image a/o the Shell-UI. So you might create a `wallet.dat`
+with our graphical wallet using seed words and copy this `wallet.dat` over.
+**
 
 #### Copy `wallet.dat` using scp tool
 
@@ -175,13 +192,26 @@ and push Tab to complete the rest.
 bash-5.0# /spectrecoin/spectrecoin-sh-rpc-ui/spectrecoin_rpc_ui.sh
 ```
 
-Please keep in mind that the real Spectrecoin daemon is running on the other
+If you got a message regarding the update of the default RPC password with
+a generated one or if the Shell-UI can't connect to the daemon, you need
+to restart the other container (the one with the running *Spectrecoin* daemon)
+
+```
+# docker stop spectrecoin && docker start spectrecoin
+```
+
+Some hints:
+* Please keep in mind that the real Spectrecoin daemon is running on the other
 container and the Shell-UI is accessing it using `curl`.
+* Some functions on the Shell-UI will not work as the daemon is running on a
+  different machine (container), e. g. if you want to stop the daemon during
+  exit of the Shell-UI.
 
 
 ### Stop ssh container
 
-The ssh container is only required at this point and can be stopped:
+The ssh container is only required if you want to use the Shell-UI. So it
+could be stopped and restartet later:
 
 ```
 $ docker stop spectrecoin-data
