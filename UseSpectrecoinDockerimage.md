@@ -66,7 +66,6 @@ Pull the image and start it with mounted volume using these commands
 $ docker pull hermsi/alpine-sshd
 $ docker run \
     --name spectrecoin-data \
-    --rm \
     --publish=1337:22 \
     --env ROOT_PASSWORD=MyRootPW123 \
     -v spectrecoin-data:/spectrecoin \
@@ -186,11 +185,11 @@ The ssh container is only required at this point and can be stopped:
 $ docker stop spectrecoin-data
 ```
 
-Because of the used option `--rm` during container creation (see above) the container
-will be removed right after the stop. This will not have any influence on the used
-volume. If you want to let the container stay in place but only stop it, just
-instantiate it as written above but ommit the `--rm` option.
+Restart the container just with docker start:
 
+```
+$ docker start spectrecoin-data
+```
 
 
 ### Additional environment vars
