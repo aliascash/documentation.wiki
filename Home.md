@@ -2,12 +2,12 @@
 
 Here you find documentations, presentations a.s.o.
 
-* [Use Spectrecoin Docker image](./UseSpectrecoinDockerimage)
-* [Install Spectrecoin Raspberry Pi Image](./SetupRaspberryPi)
-* [Install Shell-UI on existing Raspbian system](./SH-UI-OnExistingRaspbian)
+* [Use Spectrecoin Docker image](./Use-Spectrecoin-Dockerimage)
+* [Install Spectrecoin Raspberry Pi Image](./Setup-Raspberry-Pi)
+* [Install Shell-UI on existing Raspbian system](./SH-UI-On-Existing-Raspbian)
 * [Update pre 3.x Spectrecoin Raspbian image](./UpdatePre3.xRaspbian)
 * [How to use bootstrapped blockchain](https://github.com/spectrecoin/spectrecoin-blockchain-bootstrap-v4/blob/master/README.md)
-* Blockchain corrupted? Wallet not starting? [How to repair!](./RepairCorruptLocalBlockchain)
+* Blockchain corrupted? Wallet not starting? [How to repair!](./Repair-Corrupt-Local-Blockchain)
 * Fluent in a different language? [Help translate Shell-UI](./SH-UI-Translation)!
 * More to be come...
 
@@ -25,4 +25,4 @@ Here you find documentations, presentations a.s.o.
 
 # Behind the scenes
 
-* [Spectrecoin Continuous Integration](./ContinuousIntegration) ([PDF-Version](./SpectrecoinContinuousIntegration.pdf))
+* [Spectrecoin Continuous Integration](./Continuous-Integration) ([PDF-Version](./SpectrecoinContinuousIntegration.pdf))
