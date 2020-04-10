@@ -22,6 +22,7 @@ Here you find documentations, presentations a.s.o.
 
 * [Install static binary on Linux](./Install-Linux-Static)
 * [Install on Ubuntu 18.04](./Install-Ubuntu-18.04)
+* [Install on Windows](./Install-Windows)
 
 # Behind the scenes
 
