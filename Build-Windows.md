@@ -6,17 +6,21 @@ In the following a short description how to build Spectrecoin on Windows 10
 
 The following applications and tools must be installed, preferably on default path:
 
-### Visual Studio 2017
-* Download and install community edition of [Microsoft Visual Studio 2017](https://visualstudio.microsoft.com/downloads/)
+### Visual Studio 2019
+* Download and install community edition of [Microsoft Visual Studio 2019](https://visualstudio.microsoft.com/downloads/)
 * Via Windows Start menu choose *Visual Studio Installer*, modify your installation
   and choose the following components to install:
 
   ![Visual Studio installer components](images/VSInstallerComponents.png)
 
+* If you'r on a non-english Windows, you need to install the English language pack too:
+
+  ![Visual Studio installer components](images/VSInstallerComponentsLanguage.png)
+
 
 ### Qt Creator
 * Download Open Source edition of [Qt Creator](https://www.qt.io/download)
-* During installation expand version 5.9.6 on list of available versions and select
+* During installation expand version 5.12.7 on list of available versions and select
   the following entries:
 
   ![Qt installer components](images/QtCreatorComponents.png)
@@ -28,7 +32,7 @@ The following applications and tools must be installed, preferably on default pa
 
 The following environment variables should be set:
 
-* **QTDIR** with the path where you installed Qt. Example: `QTDIR=C:\Qt\5.9.6`
+* **QTDIR** with the path where you installed Qt. Example: `QTDIR=C:\Qt\5.12.7`
 
 ## Build
 

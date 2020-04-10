@@ -1,20 +1,20 @@
 # How to build Spectrecoin on Fedora
 
 In the following a short description how to build spectrecoin and spectrecoind
-on Fedora 28.
+on Fedora.
 
 ## Preparing build system
 
 Update package lists
 
 ```
-apt-get update -y
+dnf update -y
 ```
 
 Install build time dependencies:
 
 ```
-apt-get install -y --no-install-recommends \
+dnf install -y \
     autoconf \
     automake \
     boost-devel \
@@ -34,14 +34,21 @@ apt-get install -y --no-install-recommends \
     pkg-config \
     qt5 \
     qt5-devel \
+    qt5-qtbase-devel \
+    qt5-qtdeclarative-devel \
+    qt5-qtnetworkauth-devel \
+    qt5-qtquickcontrols \
+    qt5-qtwebchannel-devel \
     qt5-qtwebengine-devel \
+    qt5-qtwebsockets-devel \
+    qt5-qtwebview-devel \
     wget
 ```
 
 The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
 See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-builder/blob/develop/Fedora/Dockerfile),
-which is used to build Spectrecoin on our [Continuous Integration](https://ci.spectreproject.io/job/Spectrecoin/job/spectre/).
+which is used to build Spectrecoin on our [Continuous Integration](https://ci.spectreproject.io/job/Spectrecoin/job/spectre/) system.
 
 ## Build
 

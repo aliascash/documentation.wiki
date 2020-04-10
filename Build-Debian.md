@@ -1,10 +1,58 @@
-# How to build Spectrecoin on Debian Stretch
+# How to build Spectrecoin on Debian
 
 In the following a short description how to build spectrecoin and spectrecoind
-on Debian Stretch.
+on Debian Stretch and Debian Buster.
 
 ## Preparing build system
-### Activate backports repo
+
+Update package lists and update system:
+
+```
+apt-get update -y && apt-get upgrade -y
+```
+
+Install build time dependencies:
+
+### Debian Buster
+
+```
+apt-get install -y --no-install-recommends \
+    autoconf \
+    automake \
+    build-essential \
+    ca-certificates \
+    g++-7 \
+    git \
+    less \
+    libboost1.67-all-dev \
+    libcap-dev \
+    libevent-dev \
+    libqt5network5 \
+    libqt5quick5 \
+    libqt5quickwidgets5 \
+    libqt5webchannel5-dev \
+    libqt5websockets5-dev \
+    libqt5webview5-dev \
+    libqt5widgets5 \
+    libseccomp-dev \
+    libssl-dev \
+    libtool \
+    libz-dev \
+    locales \
+    make \
+    mc \
+    openssh-client \
+    pkg-config \
+    qt5-default \
+    qtbase5-dev \
+    qttools5-dev-tools \
+    qtwebengine5-dev \
+    wget
+```
+
+
+### Debian Stretch
+#### Activate backports repo
 
 This is required for boost packages.
 
@@ -15,7 +63,7 @@ content:
 deb http://ftp.debian.org/debian stretch-backports main
 ```
 
-### Required packages for build
+#### Required packages for build
 
 Update package lists and update system:
 
@@ -33,7 +81,13 @@ apt-get install -y --no-install-recommends \
     libboost1.67-all-dev \
     libcap-dev \
     libevent-dev \
+    libqt5network5 \
+    libqt5quick5 \
+    libqt5quickwidgets5 \
     libqt5webchannel5-dev \
+    libqt5websockets5-dev \
+    libqt5webview5-dev \
+    libqt5widgets5 \
     libseccomp-dev \
     libssl-dev \
     libtool \
@@ -100,9 +154,8 @@ The latest version can be found [here](https://github.com/spectrecoin/spectre/bl
   » make
   ```
 
-Please note that it's not possible to use configure option `--enable-gui` at the
-moment, as the Debian Stretch default Qt version is too old and the version from testing repo is
-too new. This is already addressed with issue [#33](https://github.com/spectrecoin/spectre/issues/33).
+Please note that there might be issues with the Ui on Debian Stretch. This is already
+addressed with issue [#33](https://github.com/spectrecoin/spectre/issues/33).
 
 The two binaries *spectre* (UI) and *spectrecoind* (daemon) can be
 found in the directory *src* afterwards.
