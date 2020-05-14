@@ -16,12 +16,12 @@ Go to [Spectrecoin download area](https://download.spectreproject.io) and downlo
 * Second window gives some information regarding the steps the installer will perform
   ![What the installer will do](images/Installer_20.png)
 * After this you need to select which components you want to install.
-  ![What to install](images/Installer_30.png)
   The installer will detect, if there's existing Spectrecoin blockchain data and
   deactivate the Blockchain installation checkbox. If no blockchain data was found,
   the checkbox will be activated. But you have of course the final word! If you have
   existing blockchain data and activate the Blockchain checkbox, the installer will
   wipe out the existing data and install the bootstrap blockchain again.
+  ![What to install](images/Installer_30.png)
 * In the next step you can choose, which flavour of configuration you want to install:
   ![Flavour to install](images/Installer_40.png)
   * Without special settings (Default)
