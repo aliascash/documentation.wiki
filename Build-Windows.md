@@ -20,10 +20,10 @@ The following applications and tools must be installed, preferably on default pa
 
 ### Qt Creator
 * Download Open Source edition of [Qt Creator](https://www.qt.io/download)
-* During installation expand version 5.12.7 on list of available versions and select
+* During installation expand version 5.15.0 on list of available versions and select
   the following entries:
 
-  ![Qt installer components](images/QtCreatorComponents.png)
+  ![Qt installer components](images/QtComponents.png)
 
 ### Others
 * Install [Git](https://git-scm.com/downloads)
@@ -32,7 +32,8 @@ The following applications and tools must be installed, preferably on default pa
 
 The following environment variables should be set:
 
-* **QTDIR** with the path where you installed Qt. Example: `QTDIR=C:\Qt\5.12.7`
+* **QTDIR** with the path where you installed Qt. Example: `QTDIR=C:\Qt\5.15.0`
+* **VSDIR** with the path where you installed Visual Studio. Example: `QTDIR=C:\Program Files (x86)\Microsoft Visual Studio\2019`
 
 ## Build
 
