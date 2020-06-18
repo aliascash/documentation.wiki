@@ -20,10 +20,21 @@ The following applications and tools must be installed, preferably on default pa
 
 ### Qt Creator
 * Download Open Source edition of [Qt Creator](https://www.qt.io/download)
-* During installation expand version 5.15.0 on list of available versions and select
-  the following entries:
+* During installation expand the desired version on list of available versions
+  and select the following entries. You could install as many versions as you want
+  but you need at least one of them:
 
-  ![Qt installer components](images/QtComponents.png)
+  * Qt5.15.x:
+
+    ![Qt installer components](images/Qt5.15_Windows.png)
+
+  * Qt5.14.x:
+
+    ![Qt installer components](images/Qt5.14_Windows.png)
+
+  * Qt5.12.x:
+
+    ![Qt installer components](images/Qt5.12_Windows.png)
 
 ### Others
 * Install [Git](https://git-scm.com/downloads)
