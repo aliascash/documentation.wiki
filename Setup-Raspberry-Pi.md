@@ -78,8 +78,9 @@ installation, the location is `C:\Users\<your-username>\AppData\Roaming\SpectreC
 **Before copying over from the left panel (local machine) to the right
 panel (your Raspi), make sure that both wallet's are really stopped!**
 
-Select `wallet.dat` on the *left* panel, press F5 and hit `OK` to copy
-it over to the right panel, which is in fact the remote machine.
+Select `wallet.dat` on the *left* panel, drag it with the Mouse to
+the right panel and release it there. Now hit `OK` to copy it to the
+remote machine.
 
 ![No hidden files visible](images/WinSCP-50.png)
 
@@ -92,5 +93,6 @@ ok to overwrite or not.
 
 To create a backup of `wallet.dat`, you can perform the same steps as
 written above but instead of selecting `wallet.dat` on the *left* panel,
-select the one on the *right* panel. So the copy step will copy from the
-remote machine (your Raspi) to the local machine.
+select the one on the *right* panel and drag it to the left panel. So
+the copy step will copy from the remote machine (your Raspi) to the
+local machine.
