@@ -113,7 +113,7 @@ bash-5.0# ln -s /alias-wallet/.aliaswallet/ .aliaswallet
 
 In the next step we copy your `wallet.dat` and optionally the content of bootstrap archive right
 into the folder `/alias-wallet/.aliaswallet/`. If you don't have a wallet.dat right now, the
-Spectrecoin daemon will create one.
+Alias daemon will create one.
 
 **But be warned: At the moment the usage of seed words is not possible if
 using our Docker image a/o the Shell-UI. So you might create a `wallet.dat`
