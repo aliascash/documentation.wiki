@@ -1,14 +1,14 @@
-# How to use Spectrecoin Docker image
+# How to use Alias Docker image
 
-The following sections describe how to use the ready-to-run Spectrecoin Docker image
+The following sections describe how to use the ready-to-run Alias Docker image
 
 ## Linux
 
 ### Overview
 
-The following description will guide you through the setup of *Spectrecoin* as a
-Docker image. Beside the pure *Spectrecoin* image we will setup a second Image
-with our *Shell-UI* for easy usage of the *Spectrecoin* wallet using ssh.
+The following description will guide you through the setup of *Alias* as a
+Docker container. Beside the pure *Alias* image we will setup a second Image
+with our *Shell-UI* for easy usage of the *Alias* wallet using ssh.
 
 
 ### Installing Docker-CE
@@ -20,16 +20,16 @@ on the navigation on the left.
 
 
 
-### Get Spectrecoin Docker image
+### Get Alias Docker image
 
 You can download (pull) the desired version of the image using the following command:
 
 ```
-$ docker pull spectreproject/docker-spectrecoind:<version>
+$ docker pull alias-cash/docker-aliaswalletd:<version>
 ```
 
 Please replace `version` with the version you like to run. The available versions are visible on the
-[corresponding project on DockerHub](https://cloud.docker.com/u/spectreproject/repository/docker/spectreproject/docker-spectrecoind).
+[corresponding project on DockerHub](https://cloud.docker.com/u/alias-cash/repository/docker/alias-cash/docker-aliaswalletd).
 If you use *latest*, you will always use the bleeding edge version, as with `docker pull ...` the
 lastest version will be pulled. If you define a dedicated version, you will stay on that particular
 version until you manually change the used version to a new one.
@@ -42,7 +42,7 @@ To be on the safe side, the suggestion is to *use a defined version* instead of 
 
 Now we need to prepare the data storage. This is the location where you
 put your `wallet.dat`, where the blockchain data etc. is stored and where
-the [Shell-UI](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui)
+the [Shell-UI](https://github.com/alias-cash/alias-wallet-sh-rpc-ui)
 resides. The Shell-UI could be used for easy administration of your wallet
 using `ssh`.
 
@@ -53,7 +53,7 @@ of new Docker containers.
 Create an empty volume with this command:
 
 ```
-$ docker volume create spectrecoin-data
+$ docker volume create alias-wallet-data
 ```
 
 
@@ -74,10 +74,10 @@ Pull the image and start it with mounted volume using these commands. Some hints
 ```
 $ docker pull hermsi/alpine-sshd
 $ docker run \
-    --name spectrecoin-data \
+    --name alias-wallet-data \
     --publish=1337:22 \
     --env ROOT_PASSWORD=MyRootPW123 \
-    -v spectrecoin-data:/spectrecoin \
+    -v alias-wallet-data:/alias-wallet \
     -d \
     hermsi/alpine-sshd
 ```
@@ -93,37 +93,36 @@ system using docker itself or you can just ssh into the container. Up to you. ;-
 
 The following example uses docker. Please perform the following commands. Two important
 hints for now:
-* Replace `IP_OF_DOCKER_HOST` with the IP of the machine on which your Spectrecoin Docker image is running
+* Replace `IP_OF_DOCKER_HOST` with the IP of the machine on which your Alias Docker image is running
 * To prevent errors, you better copy and paste the commands ;-)
 
 ```
-# docker exec -it spectrecoin-data /bin/bash
-bash-5.0# cd spectrecoin
+# docker exec -it alias-wallet-data /bin/bash
+bash-5.0# cd /alias-wallet
 bash-5.0# apk add git dialog bc curl ncurses
-bash-5.0# git clone https://github.com/spectrecoin/spectrecoin-sh-rpc-ui.git
-bash-5.0# mkdir .spectrecoin
-bash-5.0# sed "s/^rpcconnect=.*$/rpcconnect=IP_OF_DOCKER_HOST/g" spectrecoin-sh-rpc-ui/sample_config_daemon/spectrecoin.conf > .spectrecoin/spectrecoin.conf
-bash-5.0# echo "printtoconsole=1" >> .spectrecoin/spectrecoin.conf
-bash-5.0# echo "disablewallet=1" >> .spectrecoin/spectrecoin.conf
+bash-5.0# git clone https://github.com/alias-cash/alias-wallet-sh-rpc-ui.git
+bash-5.0# mkdir .aliaswallet
+bash-5.0# sed "s/^rpcconnect=.*$/rpcconnect=IP_OF_DOCKER_HOST/g" alias-wallet-sh-rpc-ui/sample_config_daemon/alias.conf > .aliaswallet/alias.conf
+bash-5.0# echo "printtoconsole=1" >> .aliaswallet/alias.conf
+bash-5.0# echo "disablewallet=1" >> .aliaswallet/alias.conf
 bash-5.0# cd
-bash-5.0# ln -s /spectrecoin/.spectrecoin/ .spectrecoin
+bash-5.0# ln -s /alias-wallet/.aliaswallet/ .aliaswallet
 ```
 
 ### Initial data
 
 In the next step we copy your `wallet.dat` and optionally the content of bootstrap archive right
-into the folder `/spectrecoin/.spectrecoin/`. If you don't have a wallet.dat right now, the
+into the folder `/alias-wallet/.aliaswallet/`. If you don't have a wallet.dat right now, the
 Spectrecoin daemon will create one.
 
 **But be warned: At the moment the usage of seed words is not possible if
 using our Docker image a/o the Shell-UI. So you might create a `wallet.dat`
-with our graphical wallet using seed words and copy this `wallet.dat` over.
-**
+with our graphical wallet using seed words and copy this `wallet.dat` over.**
 
 #### Copy `wallet.dat` using scp tool
 
 Your `wallet.dat` and the blockchain bootstrap data can be copied from a different machine using
-an scp tool like [WinSCP](https://winscp.net/eng/index.php) right into the folder `/spectrecoin/.spectrecoin`.
+an scp tool like [WinSCP](https://winscp.net/eng/index.php) right into the folder `/alias-wallet/.aliaswallet`.
 
 #### Copy `wallet.dat` from Docker host using Docker
 
@@ -131,44 +130,44 @@ If `wallet.dat` is already on the same machine where the container is running, i
 into the data volume with docker itself.
 
 ```
-$ docker cp wallet.dat spectrecoin-data:/spectrecoin/.spectrecoin/
+$ docker cp wallet.dat alias-wallet-data:/alias-wallet/.aliaswallet/
 ```
 
 
 ### Prepare Bootstrap data
 
-Download latest [bootstrap archive](https://download.spectreproject.io/files/bootstrap/BootstrapChain.zip)
+Download latest [bootstrap archive](https://download.alias.cash/files/bootstrap/BootstrapChain.zip)
 and extract it. Afterwards copy the file `blk0001.dat` as well as the whole folder `txleveldb` into the volume.
 
 ```
 $ mkdir -p Bootstrap/extracted
 $ cd Bootstrap
-$ wget https://download.spectreproject.io/files/bootstrap/BootstrapChain.zip
+$ wget https://download.alias.cash/files/bootstrap/BootstrapChain.zip
 $ cd extracted
 $ unzip ../BootstrapChain.zip
-$ docker cp blk0001.dat spectrecoin-data:/spectrecoin/.spectrecoin/
-$ docker cp txleveldb spectrecoin-data:/spectrecoin/.spectrecoin/
+$ docker cp blk0001.dat alias-wallet-data:/alias-wallet/.aliaswallet/
+$ docker cp txleveldb alias-wallet-data:/alias-wallet/.aliaswallet/
 $ cd ..
 $ rm -rf extracted
 ```
 
-After this step the data volume is ready to be used with the Spectrecoin image.
+After this step the data volume is ready to be used with the Alias wallet image.
 
 
-## Start Spectrecoin Docker image
+## Start Alias Docker image
 
-Now everything is prepared to run Spectrecoin!
+Now everything is prepared to run Alias!
 
-Perform these command to start the Spectrecoin Docker image with mounted
+Perform these command to start the Alias Docker image with mounted
 data volume:
 
 ```
 # docker run \
-    --name=spectrecoin \
-    -v spectrecoin-data:/spectrecoin/ \
+    --name=alias-wallet \
+    -v alias-wallet-data:/alias-wallet/ \
     -p 8332:8332 \
     -d \
-    spectreproject/docker-spectrecoind:<version>
+    alias-cash/docker-aliaswalletd:<version>
 ```
 
 ## Use the Shell-UI
@@ -178,7 +177,7 @@ directly into it from the Docker host. As above always used, that would be
 like this:
 
 ```
-# docker exec -it spectrecoin-data /bin/bash
+# docker exec -it alias-wallet-data /bin/bash
 bash-5.0#
 ```
 
@@ -189,19 +188,19 @@ Hint: Use Tab-completion here! Just type the first one or two letters
 and push Tab to complete the rest.
 
 ```
-bash-5.0# /spectrecoin/spectrecoin-sh-rpc-ui/spectrecoin_rpc_ui.sh
+bash-5.0# /alias-wallet/alias-wallet-sh-rpc-ui/aliaswallet_rpc_ui.sh
 ```
 
 If you got a message regarding the update of the default RPC password with
 a generated one or if the Shell-UI can't connect to the daemon, you need
-to restart the other container (the one with the running *Spectrecoin* daemon)
+to restart the other container (the one with the running *Alias* daemon)
 
 ```
-# docker stop spectrecoin && docker start spectrecoin
+# docker stop alias-wallet && docker start alias-wallet
 ```
 
 Some hints:
-* Please keep in mind that the real Spectrecoin daemon is running on the other
+* Please keep in mind that the real Alias daemon is running on the other
 container and the Shell-UI is accessing it using `curl`.
 * Some functions on the Shell-UI will not work as the daemon is running on a
   different machine (container), e. g. if you want to stop the daemon during
@@ -214,31 +213,31 @@ The ssh container is only required if you want to use the Shell-UI. So it
 could be stopped and restartet later:
 
 ```
-$ docker stop spectrecoin-data
+$ docker stop alias-wallet-data
 ```
 
 Restart the container just with docker start:
 
 ```
-$ docker start spectrecoin-data
+$ docker start alias-wallet-data
 ```
 
 
 ### Additional environment vars
 
-As long as no `spectrecoin.conf` is existing on the data volume, you can start
-the Spectrecoin image with two additional options to set the RPC user and RPC
+As long as no `alias.conf` is existing on the data volume, you can start
+the Alias image with two additional options to set the RPC user and RPC
 password.
 
 ```
 $ docker run \
-    --name=spectrecoin \
+    --name=alias-wallet \
     -p 8332:8332 \
     -e RPCUSER=mysecretrpcuser \
     -e RPCPASSWORD=mysecretrpcpassword \
-    -v spectrecoin-data:/spectrecoin \
+    -v alias-wallet-data:/alias-wallet \
     -d \
-    spectreproject/docker-spectrecoind:<version>
+    alias-cash/docker-aliaswalletd:<version>
 ```
 
 All other entries on the config file will be created with default values.

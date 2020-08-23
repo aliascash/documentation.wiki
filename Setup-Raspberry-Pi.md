@@ -1,6 +1,6 @@
-# Installation of Spectrecoin Raspberry Pi Image
+# Installation of the Alias wallet on Raspberry Pi
 
-- Download latest Raspi image from [Spectrecoin release area](https://spectreproject.io/index.html#downloads).
+- Download latest Raspi image from [Alias release area](https://download.alias.cash/).
 - Use a tool like [Etcher](https://etcher.io/) to flash the image to an SD card
 - Put SD card into your RaspberryPi and boot it up
 - Login to your Raspi using ssh and a tool like [PuTTY](https://www.putty.org/) or
@@ -19,21 +19,22 @@ the daemon is synchronizing the blockchain.
   ui                # Start Shell-UI
   ```
 
-**Important: Stop the daemon before powering down your Raspberry Pi! Otherwise you might end up with a corrupted
-blockchain which must be resynchronized.**
+**Important: Stop the daemon before powering down your Raspberry Pi!
+Otherwise you might end up with a corrupted blockchain which must be
+resynchronized.**
 
 # Replace `wallet.dat` with different one
 
-You can easily replace the `wallet.dat` file on the raspberry pi with
+You can easily replace the `wallet.dat` file on the Raspberry Pi with
 another one. A common usecase i. e. is, if you created a wallet using
 seed words and want to stake on this wallet. To do so, you need to
 perform the following steps:
 
-## Determine the IP of your raspberry pi
+## Determine the IP of your Raspberry Pi
 
 If you not already know the IP of your Raspi, you need to login on your
 Internet router and check the list of connected devices. Find the Raspi
-there and note it's IP address
+there and note it's IP address.
 
 ## Stop wallet on the Raspi
 
@@ -56,24 +57,24 @@ probably like this:
 
 ![No hidden files visible](images/WinSCP-20.png)
 
-If you can't see the folder `.spectrecoin`, you need to enable visibility
+If you can't see the folder `.aliaswallet`, you need to enable visibility
 of hidden files. To do so, go to `Options > Preferences`, there to
 `Panels` and activate option `Show hidden files`:
 
 ![No hidden files visible](images/WinSCP-30.png)
 
-After that, you should see the hidden folder `.spectrecoin`:
+After that, you should see the hidden folder `.aliaswallet`:
 
 ![No hidden files visible](images/WinSCP-40.png)
 
 ## Replace `wallet.dat`
 
 To replace the current `wallet.dat` file with a different one, open the
-folder `/home/pi/.spectrecoin/` on the *right* WinSCP panel.
+folder `/home/pi/.aliaswallet/` on the *right* WinSCP panel.
 
 Open the location of the `wallet.dat` file you want to use on the *left*
-WinSCP panel. If you want to use the file from an existing Spectrecoin
-installation, the location is `C:\Users\<your-username>\AppData\Roaming\SpectreCoin\`
+WinSCP panel. If you want to use the file from an existing Alias
+installation, the location is `C:\Users\<your-username>\AppData\Roaming\Aliaswallet\`
 
 **Before copying over from the left panel (local machine) to the right
 panel (your Raspi), make sure that both wallet's are really stopped!**

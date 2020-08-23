@@ -1,6 +1,6 @@
 # Help translating the Shell-UI to different languages
 
-The Shell-UI consists of some `*.sh` files, whereat some of them contains the variables
+The Shell-UI consists of some `*.sh` files, whereas some of them contains the variables
 with the user interface text snippets. The name of these files follow a naming schema,
 so that it's quite easy to add new languages. As soon as such a new language file is
 existing, the Shell-UI itself finds it and you can choose this language.
@@ -11,7 +11,7 @@ existing, the Shell-UI itself finds it and you can choose this language.
 The language files contain so called *key-value-pairs* like the following examples:
 
 ```
-TITLE_BACK=" Spectrecoin Bash RPC Wallet Interface (${VERSION}) "
+TITLE_BACK=" Alias Bash RPC Wallet Interface (${VERSION}) "
 TEXT_WALLET_IS_UNLOCKED="\Z4unlocked\Zn"
 ```
 
@@ -37,7 +37,7 @@ shell size, which is measured in characters but there are still fixed sizes, esp
 for the displayed dialogs. So try to keep the translations as short as possible.
 
 In general the default shell size of 80x24 is too small and not really usable, so as
-bigger your terminal window is, than better.
+bigger your terminal window is, the better.
 
 Another point is the used encoding. There might always be issues with the used file
 encoding vs. the used terminal settings. Actually the files are stored in UTF-8 but the
@@ -49,7 +49,7 @@ It would be the easiest way to improve the translations directly on Git. To go t
 you need to perform the following steps:
 
 1. If not already existing, create a GitHub account
-2. Fork the Git repository [spectrecoin-sh-rpc-ui](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui)
+2. Fork the Git repository [alias-wallet-sh-rpc-ui](https://github.com/alias-cash/alias-wallet-sh-rpc-ui)
 3. Translate with one of the following methods:
    1. Improve existing translation files by modifying the files with the naming
       schema `include/ui_content_<language>.sh`. The part `<language>` contains
@@ -63,14 +63,14 @@ you need to perform the following steps:
 6. Push changes with `git push`
 
 If you're finished, you should open an pull request to the upstream repository
-[spectrecoin-sh-rpc-ui](https://github.com/spectrecoin/spectrecoin-sh-rpc-ui).
+[alias-wallet-sh-rpc-ui](https://github.com/alias-cash/alias-wallet-sh-rpc-ui).
 We can prove the pull request and if there are no issues, your work will be integrated.
 
 ## Translate manually
 If you're not familiar with Git, you can just use the manual way:
 1. Download an existing translation file like
-   1. [ui_content_de.sh](https://raw.githubusercontent.com/spectrecoin/spectrecoin-sh-rpc-ui/improvements/include/ui_content_en.sh)
-   1. [ui_content_en.sh](https://raw.githubusercontent.com/spectrecoin/spectrecoin-sh-rpc-ui/improvements/include/ui_content_en.sh)
+   1. [ui_content_de.sh](https://raw.githubusercontent.com/alias-cash/alias-wallet-sh-rpc-ui/improvements/include/ui_content_en.sh)
+   1. [ui_content_en.sh](https://raw.githubusercontent.com/alias-cash/alias-wallet-sh-rpc-ui/improvements/include/ui_content_en.sh)
 2. Copy it with a new name according to the new language, i. e. `ui_content_cz.sh` for a
    czech version.
 3. Translate the values into your choosen language.

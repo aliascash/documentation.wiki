@@ -1,8 +1,11 @@
-# How to install Spectrecoin and Shell-UI on x86-64 Linux
+# How to install Alias wallet daemon and Shell-UI on x86-64 Linux
 
-In the following a description on how to install static Spectrecoin daemon
+**This is work in progress, as the refactoring of the whole build to produce
+a static binary is currently on the way.**
+
+In the following a description on how to install static Alias daemon
 and UI wallet. *Static* means that the binary itself has (nearly) no dependencies.
-The following documentation is based on an Ubuntu 19.10 installation named
+The following documentation is based on an Ubuntu 18.04 installation named
 `myStaker` and should easily be adoptable to other x86-64 Linux systems.
 
 Please note the prompts before each command as they states as which user
@@ -31,10 +34,10 @@ root@myStaker:~# apt-get install -y --no-install-recommends \
     wget
 ```
 
-## Install Spectrecoin binaries
+## Install Alias binaries
 
-To install the two binaries *spectrecoin* (UI) and *spectrecoind* (daemon)
-from [download](https://download.spectreproject.io/) just extract the
+To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon)
+from [download](https://download.alias.cash/) just extract the
 downloaded archive on the filesystem root. The archive contains the proper
 directory structure, so the binaries will be located below `/usr/local/bin/`.
 Please note to update the used download URL with the current download URL!
@@ -44,16 +47,16 @@ every x86-64 Linux system. Here are the steps to do:
 
 ```
 root@myStaker:~# cd /tmp/
-root@myStaker:~# wget https://download.spectreproject.io/files/4.1.0/Spectrecoin-4.1.0-static-x86-64.tgz
+root@myStaker:~# wget https://download.alias.cash/files/4.3.0/Alias-4.3.0-static-x86-64.tgz
 root@myStaker:~# cd /
-root@myStaker:~# sudo tar xzf /tmp/Spectrecoin-4.1.0-static-x86-64.tgz
+root@myStaker:~# sudo tar xzf /tmp/Alias-4.3.0-static-x86-64.tgz
 ```
 
 To check if the daemon is working in general, just check it's version:
 
 ```
-root@myStaker:~# spectrecoind -version
-v4.1.0.5 (891be3a91413b563cc4c92a175a340b103672def - Mar 17 2020, 19:05:56)
+root@myStaker:~# aliaswalletd -version
+v4.3.0...
 ```
 
 ## Create account
@@ -77,8 +80,8 @@ Clone the Shell-UI right from GitHub. Don't forget to switch to the
 
 ```
 root@myStaker:~# su - staker
-staker@myStaker:~$ git clone https://github.com/spectrecoin/spectrecoin-sh-rpc-ui.git
-Cloning into 'spectrecoin-sh-rpc-ui'...
+staker@myStaker:~$ git clone https://github.com/alias-cash/alias-wallet-sh-rpc-ui.git
+Cloning into 'alias-wallet-sh-rpc-ui'...
 remote: Enumerating objects: 14, done.
 remote: Counting objects: 100% (14/14), done.
 remote: Compressing objects: 100% (10/10), done.
@@ -91,26 +94,26 @@ staker@myStaker:~$
 Create working directory with default configuration:
 
 ```
-staker@myStaker:~$ mkdir .spectrecoin
-staker@myStaker:~$ cp spectrecoin-sh-rpc-ui/sample_config_daemon/spectrecoin.conf .spectrecoin/
+staker@myStaker:~$ mkdir .aliaswallet
+staker@myStaker:~$ cp alias-wallet-sh-rpc-ui/sample_config_daemon/alias.conf .aliaswallet/
 staker@myStaker:~$
 ```
 
 Create aliases for easy ui handling and updating:
 
 ```
-staker@myStaker:~$ echo "alias ui='~/spectrecoin-sh-rpc-ui/spectrecoin_rpc_ui.sh'"                                 >> .bash_aliases
-staker@myStaker:~$ echo "alias update-ui='cd ~/spectrecoin-sh-rpc-ui ; git reset --hard HEAD ; git pull ; cd -'"   >> .bash_aliases
-staker@myStaker:~$ echo "alias wallet-start='sudo service spectrecoind start'"                                     >> .bash_aliases
-staker@myStaker:~$ echo "alias wallet-stop='sudo service spectrecoind stop'"                                       >> .bash_aliases
-staker@myStaker:~$ echo "alias wallet-status='sudo service spectrecoind status'"                                   >> .bash_aliases
+staker@myStaker:~$ echo "alias ui='~/alias-wallet-sh-rpc-ui/aliaswallet_rpc_ui.sh'"                                 >> .bash_aliases
+staker@myStaker:~$ echo "alias update-ui='cd ~/alias-wallet-sh-rpc-ui ; git reset --hard HEAD ; git pull ; cd -'"   >> .bash_aliases
+staker@myStaker:~$ echo "alias wallet-start='sudo service aliaswalletd start'"                                      >> .bash_aliases
+staker@myStaker:~$ echo "alias wallet-stop='sudo service aliaswalletd stop'"                                        >> .bash_aliases
+staker@myStaker:~$ echo "alias wallet-status='sudo service aliaswalletd status'"                                    >> .bash_aliases
 ```
 
 After the next login as `staker` you have the following aliases available:
 * `ui` - Start the Shell-UI
 * `update-ui` - To update the Shell-UI itself (not the binaries!)
-* `wallet-start` - Start the Spectrecoin daemon
-* `wallet-stop` - Stop the Spectrecoin daemon
+* `wallet-start` - Start the Alias wallet daemon
+* `wallet-stop` - Stop the Alias wallet daemon
 * `wallet-status` - Check if the daemon is running
 
 Don't worry if some of them fail at the moment. We're not finished with
@@ -121,16 +124,17 @@ the setup! ;-)
 Now download and extract the bootstrap blockchain:
 
 ```
-staker@myStaker:~$ wget https://download.spectreproject.io/files/bootstrap/BootstrapChain.zip
+staker@myStaker:~$ cd ~
+staker@myStaker:~$ wget https://download.alias.cash/files/bootstrap/BootstrapChain.zip
 ...
-staker@myStaker:~$ cd .spectrecoin/
-staker@myStaker:~/.spectrecoin$ unzip ../BootstrapChain.zip
+staker@myStaker:~$ cd .aliaswallet/
+staker@myStaker:~/.aliaswallet$ unzip ../BootstrapChain.zip
 Archive:  ../BootstrapChain.zip
   inflating: blk0001.dat
    creating: txleveldb/
   inflating: txleveldb/088656.ldb
 ...
-staker@myStaker:~/.spectrecoin$
+staker@myStaker:~/.aliaswallet$
 ```
 
 ## Create service
@@ -141,23 +145,23 @@ startup, shutdown, reboot etc.
 Start your favourite editor ...
 
 ```
-root@myStaker:~# mcedit /lib/systemd/system/spectrecoind.service
+root@myStaker:~# mcedit /lib/systemd/system/aliaswalletd.service
 ```
 
 ... and copy/paste the following into:
 
 ```
 [Unit]
-Description=Spectrecoin daemon
+Description=Alias wallet daemon
 After=network.target
 
 [Service]
-ExecStart=/usr/local/bin/spectrecoind -daemon -pid=/run/spectrecoind/spectrecoind.pid
-# Creates /run/spectrecoind owned by staker
-RuntimeDirectory=spectrecoind
-User=staker
+ExecStart=/usr/local/bin/aliaswalletd -daemon -pid=/run/aliaswalletd/aliaswalletd.pid -debug
+# Creates /run/aliaswalletd owned by pi
+RuntimeDirectory=aliaswalletd
+User=pi
 Type=forking
-PIDFile=/run/spectrecoind/spectrecoind.pid
+PIDFile=/run/aliaswalletd/aliaswalletd.pid
 Restart=on-failure
 
 # Hardening measures
@@ -188,11 +192,11 @@ Enable service and check status:
 
 ```
 root@myStaker:~# systemctl daemon-reload
-root@myStaker:~# systemctl enable spectrecoind
-Created symlink /etc/systemd/system/multi-user.target.wants/spectrecoind.service -> /lib/systemd/system/spectrecoind.service.
-root@myStaker:~# systemctl status spectrecoind
-* spectrecoind.service - Spectrecoin daemon
-   Loaded: loaded (/lib/systemd/system/spectrecoind.service; enabled; vendor preset: enabled)
+root@myStaker:~# systemctl enable aliaswalletd
+Created symlink /etc/systemd/system/multi-user.target.wants/aliaswalletd.service -> /lib/systemd/system/aliaswalletd.service.
+root@myStaker:~# systemctl status aliaswalletd
+* aliaswalletd.service - Alias wallet daemon
+   Loaded: loaded (/lib/systemd/system/aliaswalletd.service; enabled; vendor preset: enabled)
    Active: inactive (dead)
 root@myStaker:~#
 ```
@@ -232,7 +236,7 @@ Info   : Press return to continue
 ```
 
 After pressing `Return` the Shell-UI will start together with the initial
-start of the Spectrecoin daemon. This initial start might take some time
+start of the Alias daemon. This initial start might take some time
 as the daemon must catch up the time difference since bootstrap creation.
 
 ## Some words regarding `wallet.dat`
@@ -242,12 +246,12 @@ install your existing `wallet.dat` file.
 
 At the moment it's not possible to use seed words on Shell-UI, so if you
 need to create a wallet using your seedwords, you need to copy your
-`wallet.dat` from a different machine, where you could use the Spectrecoin
+`wallet.dat` from a different machine, where you could use the Alias
 wallet with the Qt-UI.
 
 If you're walking through this guide on a Linux machine with already
 installed graphical user interface, you could just start the graphical
-Spectrecoin wallet by typing `spectrecoin` on a terminal. There you can
+Alias wallet by typing `aliaswallet` on a terminal. There you can
 also use the seedwords feature to re-generate your `wallet.dat` file.
 
 Happy staking! :-)

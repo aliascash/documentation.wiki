@@ -1,7 +1,7 @@
-# How to build Spectrecoin on Debian
+# How to build the Alias wallet on Debian
 
-In the following a short description how to build spectrecoin and spectrecoind
-on Debian Stretch and Debian Buster.
+In the following a short description how to build `aliaswallet` and
+`aliaswalletd` on Debian.
 
 ## Preparing build system
 
@@ -30,6 +30,7 @@ apt-get install -y --no-install-recommends \
     libqt5network5 \
     libqt5quick5 \
     libqt5quickwidgets5 \
+    libqt5svg5-dev \
     libqt5webchannel5-dev \
     libqt5websockets5-dev \
     libqt5webview5-dev \
@@ -49,6 +50,7 @@ apt-get install -y --no-install-recommends \
     qtwebengine5-dev \
     wget
 ```
+The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
 
 ### Debian Stretch
@@ -84,6 +86,7 @@ apt-get install -y --no-install-recommends \
     libqt5network5 \
     libqt5quick5 \
     libqt5quickwidgets5 \
+    libqt5svg5-dev \
     libqt5webchannel5-dev \
     libqt5websockets5-dev \
     libqt5webview5-dev \
@@ -134,37 +137,37 @@ apt-get install -y --no-install-recommends \
     g++-7
 ```
 
-See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-builder/blob/develop/Debian/Dockerfile),
-which is used to build Spectrecoin on our [Continuous Integration](https://ci.spectreproject.io/job/Spectrecoin/job/spectre/).
+See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/alias-cash/alias-wallet-builder/blob/develop/Debian/Dockerfile),
+which is used to build Alias on our [Continuous Integration](https://ci.alias.cash/job/Alias/job/alias-wallet/).
 
 ## Build
 
-To build Spectrecoin you need to do the same steps as we do using Docker.
-The latest version can be found [here](https://github.com/spectrecoin/spectre/blob/develop/Docker/Debian/Dockerfile_noUpload).
+To build Alias you need to do the same steps as we do using Docker.
+The latest version can be found [here](https://github.com/alias-cash/alias-wallet/blob/develop/Docker/Debian/Dockerfile_noUpload).
 
 * Clone the Git repository and cd into the directory
   ```
-  » git clone https://github.com/spectrecoin/spectre.git
-  » cd spectre
+  » git clone https://github.com/alias-cash/alias-wallet.git
+  » cd alias-wallet
   ```
 * Perform the build
   ```
   » ./autogen.sh
-  » ./configure
+  » ./configure --enable-gui
   » make
   ```
 
 Please note that there might be issues with the Ui on Debian Stretch. This is already
-addressed with issue [#33](https://github.com/spectrecoin/spectre/issues/33).
+addressed with issue [#33](https://github.com/alias-cash/alias-wallet/issues/33).
 
-The two binaries *spectre* (UI) and *spectrecoind* (daemon) can be
-found in the directory *src* afterwards.
+The two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon) can be
+found in the directory `src` afterwards.
 
 To install them, just do this:
 
 ```
-cp src/spectre /usr/local/bin/spectrecoin
-cp src/spectrecoind /usr/local/bin/spectrecoind
+cp src/aliaswallet /usr/local/bin/aliaswallet
+cp src/aliaswalletd /usr/local/bin/aliaswalletd
 ```
 
 Now you can use them right from the cmdline.

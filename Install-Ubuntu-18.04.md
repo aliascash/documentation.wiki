@@ -1,7 +1,7 @@
-# How to install Spectrecoin on Ubuntu 18.04
+# How to install the Alias wallet on Ubuntu 18.04
 
-In the following a short description how to install Spectrecoin daemon und UI wallet
-on Ubuntu 18.04.
+In the following a short description how to install Alias daemon und
+UI wallet on Ubuntu 18.04.
 
 ## Preparing system
 
@@ -31,13 +31,12 @@ sudo apt-get install -y --no-install-recommends \
     wget
 ```
 
-See up2date list of runtime dependencies on corresponding [Dockerfile](https://github.com/spectrecoin/spectre-base/blob/develop/Ubuntu/Dockerfile_18_04),
-which is used to build Spectrecoin on our [Continuous Integration](https://ci.spectreproject.io/job/Spectrecoin/job/spectre/).
+See up2date list of runtime dependencies on corresponding [Dockerfile](https://github.com/alias-cash/alias-wallet-base/blob/develop/Ubuntu/Dockerfile_18_04).
 
-## Install Spectrecoin binaries
+## Install Alias binaries
 
-To install the two binaries *spectrecoin* (UI) and *spectrecoind* (daemon)
-from [download](https://spectreproject.io/index.html#downloads)
+To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon)
+from [download](https://download.alias.cash/)
 just extract the downloaded archive on the filesystem root. The archive
 contains the proper directory structure, so the binaries will be located
 below `/usr/local/bin/`. Please note to update the used download URL with
@@ -47,12 +46,12 @@ Here are the steps to do:
 
 ```
 cd /tmp/
-wget https://github.com/spectrecoin/spectre/releases/download/4.1.0/Spectrecoin-4.1.0-8d027257-Ubuntu-18-04.tgz
+wget https://download.alias.cash/files/4.3.0/Alias-4.3.0-...-Ubuntu-18-04.tgz
 cd /
-sudo tar xzf /tmp/Spectrecoin-4.1.0-8d027257-Ubuntu-18-04.tgz
+sudo tar xzf /tmp/Alias-4.3.0-...-Ubuntu-18-04.tgz
 ```
 
 ## Start UI wallet
 
-On the cmdline (a terminal) you can just type `spectrecoin`
+On the cmdline (a terminal) you can just type `aliaswallet`
 Now you can use them right from the cmdline.

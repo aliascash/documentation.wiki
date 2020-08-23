@@ -1,6 +1,6 @@
-# How to build Spectrecoin on Windows
+# How to build the Alias wallet on Windows
 
-In the following a short description how to build Spectrecoin on Windows 10
+In the following a short description how to build the Alias wallet on Windows 10
 
 ## Preparing build system
 
@@ -28,10 +28,6 @@ The following applications and tools must be installed, preferably on default pa
 
     ![Qt installer components](images/Qt5.15_Windows.png)
 
-  * Qt5.14.x:
-
-    ![Qt installer components](images/Qt5.14_Windows.png)
-
   * Qt5.12.x:
 
     ![Qt installer components](images/Qt5.12_Windows.png)
@@ -50,30 +46,32 @@ The following environment variables should be set:
 
 * Clone the Git repository and cd into the directory
   ```
-  » git clone https://github.com/spectrecoin/spectre.git
-  » cd spectre
+  » git clone https://github.com/alias-cash/alias-wallet.git
+  » cd alias-wallet
   ```
 * Get prebuild library archives, since quite many of users found it hard to
   compile especially on Windows. We provide prebuilt packages for all the
-  libraries required to compile Spectrecoin wallet. Go ahead and download all
+  libraries required to compile the Alias wallet. Go ahead and download all
   the libraries from the following links:
 
-  * https://github.com/spectrecoin/resources/raw/master/resources/Spectrecoin.Prebuild.libraries.win64.zip
-  * https://github.com/spectrecoin/resources/raw/master/resources/Spectrecoin.QT.libraries.win64.zip
-  * https://github.com/spectrecoin/resources/raw/master/resources/Spectrecoin.Tor.libraries.win64.zip
+  * https://github.com/alias-cash/alias-resources/raw/master/resources/Alias.Prebuild.libraries.win64.zip
+  * https://github.com/alias-cash/alias-resources/raw/master/resources/Alias.QT.libraries.win64.zip
+  * https://github.com/alias-cash/alias-resources/raw/master/resources/Alias.Tor.libraries.win64.zip
 
-  Unzip downloaded Prebuild-, QT- and Tor-libraries.zip into the root folder
+  Unzip downloaded Prebuild- and Tor-libraries.zip into the root folder
   of your Git clone. Once done properly you should end up with *src* and
   *packages64bit* all into one folder.
 
 * Perform the build
   ```
-  » win-genbuild.bat
-  » win-build.bat
+  » scripts\win-genbuild.bat
+  » scripts\win-build.bat
   ```
+
+After that, the folder `src/bin/` contains everything what's required to
+run the Alias wallet. So you can copy this folder to a different location
+if you like.
 
 ## Notes:
 * The Tor libraries zip contains simply the official Tor binaries and are only
   required at runtime.
-* The libraries contained in Spectrecoin.QT.libraries.win64.zip have been automatically
-  gathered by QT with the windeployqt tool. See http://doc.qt.io/qt-5/windows-deployment.html

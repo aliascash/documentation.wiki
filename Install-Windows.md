@@ -1,12 +1,12 @@
-# How to install Spectrecoin on Windows
+# How to install the Alias wallet on Windows
 
-In the following a short description how to install Spectrecoin on Windows 10
+In the following a short description how to install Alias on Windows 10
 
 ## Download the installer
 
-Go to [Spectrecoin download area](https://download.spectreproject.io) and download the Windows installer:
+Go to the [Alias download area](https://download.alias.cash) and download the Windows installer:
 
-![Spectrecoin download area](images/WindowsInstallerDownload.png)
+![Alias download area](images/WindowsInstallerDownload.png)
 
 ## Installation steps
 
@@ -20,11 +20,12 @@ Go to [Spectrecoin download area](https://download.spectreproject.io) and downlo
   ![What the installer will do](images/Installer_20.png)
 
 * After this you need to select which components you want to install.
-  The installer will detect, if there's existing Spectrecoin blockchain data and
+  The installer will detect, if there's existing Alias blockchain data and
   deactivate the Blockchain installation checkbox. If no blockchain data was found,
   the checkbox will be activated. But you have of course the final word! If you have
   existing blockchain data and activate the Blockchain checkbox, the installer will
-  wipe out the existing data and install the bootstrap blockchain again.
+  wipe out the existing data, download the latest bootstrap archive and install the
+  blockchain again.
 
   ![What to install](images/Installer_30.png)
 
@@ -32,8 +33,8 @@ Go to [Spectrecoin download area](https://download.spectreproject.io) and downlo
 
   ![Flavour to install](images/Installer_40.png)
 
-* The last screen before the installation let you choose where to install Spectrecoin.
-  If you have already installed Spectrecoin with the installer before, the installer
+* The last screen before the installation let you choose where to install Alias.
+  If you have already installed Alias with the installer before, the installer
   will detect the previous location and shows this as default.
 
   ![Where to install](images/Installer_50.png)
@@ -49,7 +50,7 @@ Go to [Spectrecoin download area](https://download.spectreproject.io) and downlo
   ![Bootstrap chain download](images/Installer_60.png)
   ![Bootstrap chain extraction](images/Installer_70.png)
 
-* If the installation is finished, the option to start the Spectrecoin wallet is
+* If the installation is finished, the option to start the Alias wallet is
   activated by default.
 
-  ![Finish installer, start Spectrecoin wallet](images/Installer_80.png)
+  ![Finish installer, start Alias wallet](images/Installer_80.png)

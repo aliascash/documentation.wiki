@@ -1,4 +1,4 @@
-# Installation of Spectrecoin-sh-ui on existing Raspbian system (or other Linux systems)
+# Installation of Alias wallet Shell-UI on existing Raspbian system (or other Linux systems)
 
 ## Install dependencies:
 ```
@@ -27,27 +27,27 @@ sudo apt-get install -y --no-install-recommends \
     wget
 ```
 
-## Go into home directory and clone Spectrecoin-sh-ui Git repository:
+## Go into home directory and clone Shell-UI Git repository:
 ```
 cd
-git clone https://github.com/spectrecoin/spectrecoin-sh-rpc-ui --branch improvements
+git clone https://github.com/alias-cash/alias-wallet-sh-rpc-ui --branch improvements
 ```
 
 ## Define aliases for ui-start and daemon handling:
 ```
-echo "alias ui='/home/$(whoami)/spectrecoin-sh-rpc-ui/spectrecoin_rpc_ui.sh'" >> /home/$(whoami)/.bash_aliases
-echo "alias wallet-start='sudo systemctl start spectrecoind'"                 >> /home/$(whoami)/.bash_aliases
-echo "alias wallet-stop='sudo systemctl stop spectrecoind'"                   >> /home/$(whoami)/.bash_aliases
-echo "alias wallet-status='sudo systemctl status spectrecoind'"               >> /home/$(whoami)/.bash_aliases
+echo "alias ui='/home/$(whoami)/alias-wallet-sh-rpc-ui/aliaswallet_rpc_ui.sh'" >> /home/$(whoami)/.bash_aliases
+echo "alias wallet-start='sudo systemctl start aliaswalletd'"                  >> /home/$(whoami)/.bash_aliases
+echo "alias wallet-stop='sudo systemctl stop aliaswalletd'"                    >> /home/$(whoami)/.bash_aliases
+echo "alias wallet-status='sudo systemctl status aliaswalletd'"                >> /home/$(whoami)/.bash_aliases
 ```
 
-## Create service spectrecoind
+## Create service aliaswalletd
 ```
-sudo wget https://raw.githubusercontent.com/spectrecoin/pi-gen/spectrecoin/stage3/01-install-spectrecoind/files/spectrecoind.service -O /lib/systemd/system/spectrecoind.service
+sudo wget https://raw.githubusercontent.com/alias-cash/pi-gen/alias/stage3/01-install-aliaswalletd/files/aliaswalletd.service -O /lib/systemd/system/aliaswalletd.service
 ```
 
-Modify entry `User=pi` on `/lib/systemd/system/spectrecoind.service` according to your used account.
+Modify entry `User=pi` on `/lib/systemd/system/aliaswalletd.service` according to your used account.
 
 ```
-sudo systemctl enable spectrecoind
+sudo systemctl enable aliaswalletd
 ```
