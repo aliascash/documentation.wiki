@@ -11,11 +11,14 @@ Go to the [Alias download area](https://download.alias.cash) and download the Wi
 ## Installation steps
 
 * Start the downloaded executable by double click
-* First window will show the license information
+
+  ![License info](images/Installer_05.png)
+
+* Second screen will show the license information
 
   ![License info](images/Installer_10.png)
 
-* Second window gives some information regarding the steps the installer will perform
+* Third screen gives some information regarding the steps the installer will perform
 
   ![What the installer will do](images/Installer_20.png)
 
@@ -39,13 +42,26 @@ Go to the [Alias download area](https://download.alias.cash) and download the Wi
 
   ![Where to install](images/Installer_50.png)
 
-* Now the installation will start. If there's a previous installation, the installer
+* If there's a previous installation, the installer
   will ask to remove it. This is necessary to wipe out potential old and no longer used
   files from the installation location.
 
   ![Remove previous version](images/Installer_55.png)
 
-* If previously activated, the bootstrap chain will be downloaded and extracted afterwards.
+* Now the installation will start.
+
+  ![Remove previous version](images/Installer_57.png)
+
+* If previously activated, the bootstrap chain will be downloaded and
+  extracted afterwards. If there's already a Bootstrap archive, you can
+  choose to reuse it or download a new version.
+
+  ![Bootstrap chain download](images/Installer_58.png)
+
+  The Bootstrap archive is created daily. If you downloaded it last
+  time more than a day ago, you should download it again.
+
+  The download and extraction process should look like this:
 
   ![Bootstrap chain download](images/Installer_60.png)
   ![Bootstrap chain extraction](images/Installer_70.png)
