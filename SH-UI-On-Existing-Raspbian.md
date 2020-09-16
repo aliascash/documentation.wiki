@@ -30,7 +30,7 @@ sudo apt-get install -y --no-install-recommends \
 ## Go into home directory and clone Shell-UI Git repository:
 ```
 cd
-git clone https://github.com/alias-cash/alias-wallet-sh-rpc-ui --branch improvements
+git clone https://github.com/aliascash/alias-wallet-sh-rpc-ui --branch improvements
 ```
 
 ## Define aliases for ui-start and daemon handling:

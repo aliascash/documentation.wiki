@@ -24,7 +24,7 @@ installed.
 
 To bring up everything smoothly and easy to update, we forked the GitHub project
 _docker-jenkins-nginx-letsencrypt_ into
-[alias-cash/docker-jenkins-nginx-letsencrypt](https://github.com/alias-cash/docker-jenkins-nginx-letsencrypt)
+[alias-cash/docker-jenkins-nginx-letsencrypt](https://github.com/aliascash/docker-jenkins-nginx-letsencrypt)
 and customized it slightly to our needs:
 * Updated hostname entries
 * Using named volume for Jenkins home directory
@@ -87,7 +87,7 @@ The Alias Linux build is mostly based on Docker. This enables the possibility,
 to test the build itself easily on different base systems respectively different Linux
 distributions. As default distribution _Debian Stretch_ is used.
 
-Also, each Repository on [Alias GitHub organization](https://github.com/alias-cash),
+Also, each Repository on [Alias GitHub organization](https://github.com/aliascash),
 which contains a so called [Jenkinsfile](https://jenkins.io/doc/book/pipeline/jenkinsfile/)
 will be automatically build. Details see below.
 
@@ -102,12 +102,12 @@ consolidating final Alias build.
 One thing to speedup the build is to split these build steps into an own build job, which
 build or setup the build system itself. This job will only run, if there are changes on the
 build requirements or dependencies. So these steps where separated into the creation of
-dedicated [_builder images_](https://github.com/alias-cash/alias-builder)
+dedicated [_builder images_](https://github.com/aliascash/alias-builder)
 for various Linux distributions, which contain all _buildtime_ dependencies.
 
 #### Alias-Wallet-Base
 
-With the same reason as the _builder images_ from before, [_base images_](https://github.com/alias-cash/alias-base)
+With the same reason as the _builder images_ from before, [_base images_](https://github.com/aliascash/alias-base)
 where created. These images contain all _runtime_ dependencies of Alias and they
 are not required for the plain _build_ of Alias. So this job runs only in case of
 changed runtime dependencies and provides the basement for individual experiments
@@ -115,7 +115,7 @@ with different Linux distributions.
 
 #### The final Alias Docker image
 
-The main [Alias repository](https://github.com/alias-cash/alias-wallet) contains also
+The main [Alias repository](https://github.com/aliascash/alias-wallet) contains also
 Dockerfiles, which use the builder-images to create the final deliveries. So the
 Docker build creates an instance of the builder-image and performs the real compilation of
 Alias in there.

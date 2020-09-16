@@ -49,7 +49,7 @@ It would be the easiest way to improve the translations directly on Git. To go t
 you need to perform the following steps:
 
 1. If not already existing, create a GitHub account
-2. Fork the Git repository [alias-wallet-sh-rpc-ui](https://github.com/alias-cash/alias-wallet-sh-rpc-ui)
+2. Fork the Git repository [alias-wallet-sh-rpc-ui](https://github.com/aliascash/alias-wallet-sh-rpc-ui)
 3. Translate with one of the following methods:
    1. Improve existing translation files by modifying the files with the naming
       schema `include/ui_content_<language>.sh`. The part `<language>` contains
@@ -63,7 +63,7 @@ you need to perform the following steps:
 6. Push changes with `git push`
 
 If you're finished, you should open an pull request to the upstream repository
-[alias-wallet-sh-rpc-ui](https://github.com/alias-cash/alias-wallet-sh-rpc-ui).
+[alias-wallet-sh-rpc-ui](https://github.com/aliascash/alias-wallet-sh-rpc-ui).
 We can prove the pull request and if there are no issues, your work will be integrated.
 
 ## Translate manually

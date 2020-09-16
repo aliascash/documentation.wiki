@@ -52,7 +52,7 @@ apt-get install -y --no-install-recommends \
 
 The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
-See up2date list of build time dependencies on corresponding [Dockerfiles](https://github.com/alias-cash/alias-wallet-builder/blob/develop/Ubuntu/),
+See up2date list of build time dependencies on corresponding [Dockerfiles](https://github.com/aliascash/alias-wallet-builder/blob/develop/Ubuntu/),
 which we use to build Alias on our [Continuous Integration](https://ci.alias.cash/job/Alias/job/alias-wallet/) system.
 
 ### Ubuntu 20.04
@@ -62,11 +62,11 @@ Install same packages as above but change libboost package to `libboost1.67-all-
 ## Build
 
 To build Alias you need to do the same steps as we do using Docker.
-The latest version can be found [here](https://github.com/alias-cash/alias-wallet/blob/develop/Docker/Ubuntu/Dockerfile_19_10_noUpload).
+The latest version can be found [here](https://github.com/aliascash/alias-wallet/blob/develop/Docker/Ubuntu/Dockerfile_19_10_noUpload).
 
 * Clone the Git repository and cd into the directory
   ```
-  » git clone https://github.com/alias-cash/alias-wallet.git
+  » git clone https://github.com/aliascash/alias-wallet.git
   » cd alias-wallet
   ```
 * Perform the build

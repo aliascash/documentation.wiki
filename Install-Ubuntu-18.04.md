@@ -31,7 +31,7 @@ sudo apt-get install -y --no-install-recommends \
     wget
 ```
 
-See up2date list of runtime dependencies on corresponding [Dockerfile](https://github.com/alias-cash/alias-wallet-base/blob/develop/Ubuntu/Dockerfile_18_04).
+See up2date list of runtime dependencies on corresponding [Dockerfile](https://github.com/aliascash/alias-wallet-base/blob/develop/Ubuntu/Dockerfile_18_04).
 
 ## Install Alias binaries
 

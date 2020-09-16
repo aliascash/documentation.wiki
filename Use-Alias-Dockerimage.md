@@ -42,7 +42,7 @@ To be on the safe side, the suggestion is to *use a defined version* instead of 
 
 Now we need to prepare the data storage. This is the location where you
 put your `wallet.dat`, where the blockchain data etc. is stored and where
-the [Shell-UI](https://github.com/alias-cash/alias-wallet-sh-rpc-ui)
+the [Shell-UI](https://github.com/aliascash/alias-wallet-sh-rpc-ui)
 resides. The Shell-UI could be used for easy administration of your wallet
 using `ssh`.
 
@@ -100,7 +100,7 @@ hints for now:
 # docker exec -it alias-wallet-data /bin/bash
 bash-5.0# cd /alias-wallet
 bash-5.0# apk add git dialog bc curl ncurses
-bash-5.0# git clone https://github.com/alias-cash/alias-wallet-sh-rpc-ui.git
+bash-5.0# git clone https://github.com/aliascash/alias-wallet-sh-rpc-ui.git
 bash-5.0# mkdir .aliaswallet
 bash-5.0# sed "s/^rpcconnect=.*$/rpcconnect=IP_OF_DOCKER_HOST/g" alias-wallet-sh-rpc-ui/sample_config_daemon/alias.conf > .aliaswallet/alias.conf
 bash-5.0# echo "printtoconsole=1" >> .aliaswallet/alias.conf

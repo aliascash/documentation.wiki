@@ -137,17 +137,17 @@ apt-get install -y --no-install-recommends \
     g++-7
 ```
 
-See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/alias-cash/alias-wallet-builder/blob/develop/Debian/Dockerfile),
+See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/aliascash/alias-wallet-builder/blob/develop/Debian/Dockerfile),
 which is used to build Alias on our [Continuous Integration](https://ci.alias.cash/job/Alias/job/alias-wallet/).
 
 ## Build
 
 To build Alias you need to do the same steps as we do using Docker.
-The latest version can be found [here](https://github.com/alias-cash/alias-wallet/blob/develop/Docker/Debian/Dockerfile_noUpload).
+The latest version can be found [here](https://github.com/aliascash/alias-wallet/blob/develop/Docker/Debian/Dockerfile_noUpload).
 
 * Clone the Git repository and cd into the directory
   ```
-  » git clone https://github.com/alias-cash/alias-wallet.git
+  » git clone https://github.com/aliascash/alias-wallet.git
   » cd alias-wallet
   ```
 * Perform the build
@@ -158,7 +158,7 @@ The latest version can be found [here](https://github.com/alias-cash/alias-walle
   ```
 
 Please note that there might be issues with the Ui on Debian Stretch. This is already
-addressed with issue [#33](https://github.com/alias-cash/alias-wallet/issues/33).
+addressed with issue [#33](https://github.com/aliascash/alias-wallet/issues/33).
 
 The two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon) can be
 found in the directory `src` afterwards.

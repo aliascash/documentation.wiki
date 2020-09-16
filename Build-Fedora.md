@@ -48,17 +48,17 @@ dnf install -y \
 
 The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
-See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/alias-cash/alias-wallet-builder/blob/develop/Fedora/Dockerfile),
+See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/aliascash/alias-wallet-builder/blob/develop/Fedora/Dockerfile),
 which is used to build Alias on our [Continuous Integration](https://ci.alias.cash/job/Alias/job/alias-wallet/) system.
 
 ## Build
 
 To build Alias you need to do the same steps as we do using Docker.
-The latest version can be found [here](https://github.com/alias-cash/alias-wallet/blob/develop/Docker/Fedora/Dockerfile_noUpload).
+The latest version can be found [here](https://github.com/aliascash/alias-wallet/blob/develop/Docker/Fedora/Dockerfile_noUpload).
 
 * Clone the Git repository and cd into the directory
   ```
-  » git clone https://github.com/alias-cash/alias-wallet.git
+  » git clone https://github.com/aliascash/alias-wallet.git
   » cd alias-wallet
   ```
 * Perform the build

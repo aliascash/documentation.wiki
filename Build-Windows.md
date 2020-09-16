@@ -46,7 +46,7 @@ The following environment variables should be set:
 
 * Clone the Git repository and cd into the directory
   ```
-  » git clone https://github.com/alias-cash/alias-wallet.git
+  » git clone https://github.com/aliascash/alias-wallet.git
   » cd alias-wallet
   ```
 * Get prebuild library archives, since quite many of users found it hard to
@@ -54,9 +54,9 @@ The following environment variables should be set:
   libraries required to compile the Alias wallet. Go ahead and download all
   the libraries from the following links:
 
-  * https://github.com/alias-cash/alias-resources/raw/master/resources/Alias.Prebuild.libraries.win64.zip
-  * https://github.com/alias-cash/alias-resources/raw/master/resources/Alias.QT.libraries.win64.zip
-  * https://github.com/alias-cash/alias-resources/raw/master/resources/Alias.Tor.libraries.win64.zip
+  * https://github.com/aliascash/alias-resources/raw/master/resources/Alias.Prebuild.libraries.win64.zip
+  * https://github.com/aliascash/alias-resources/raw/master/resources/Alias.QT.libraries.win64.zip
+  * https://github.com/aliascash/alias-resources/raw/master/resources/Alias.Tor.libraries.win64.zip
 
   Unzip downloaded Prebuild- and Tor-libraries.zip into the root folder
   of your Git clone. Once done properly you should end up with *src* and

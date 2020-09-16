@@ -80,7 +80,7 @@ Clone the Shell-UI right from GitHub. Don't forget to switch to the
 
 ```
 root@myStaker:~# su - staker
-staker@myStaker:~$ git clone https://github.com/alias-cash/alias-wallet-sh-rpc-ui.git
+staker@myStaker:~$ git clone https://github.com/aliascash/alias-wallet-sh-rpc-ui.git
 Cloning into 'alias-wallet-sh-rpc-ui'...
 remote: Enumerating objects: 14, done.
 remote: Counting objects: 100% (14/14), done.
