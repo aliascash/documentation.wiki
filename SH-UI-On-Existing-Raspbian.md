@@ -41,6 +41,8 @@ echo "alias wallet-stop='sudo systemctl stop aliaswalletd'"                    >
 echo "alias wallet-status='sudo systemctl status aliaswalletd'"                >> /home/$(whoami)/.bash_aliases
 ```
 
+To use these aliases, you need to logout and login again.
+
 ## Create service aliaswalletd
 ```
 sudo wget https://raw.githubusercontent.com/aliascash/pi-gen/alias/stage3/01-install-aliaswalletd/files/aliaswalletd.service -O /lib/systemd/system/aliaswalletd.service
