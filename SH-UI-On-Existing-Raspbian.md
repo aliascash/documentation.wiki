@@ -30,12 +30,12 @@ sudo apt-get install -y --no-install-recommends \
 ## Go into home directory and clone Shell-UI Git repository:
 ```
 cd
-git clone https://github.com/aliascash/alias-wallet-sh-rpc-ui --branch improvements
+git clone https://github.com/aliascash/alias-sh-rpc-ui --branch improvements
 ```
 
 ## Define aliases for ui-start and daemon handling:
 ```
-echo "alias ui='/home/$(whoami)/alias-wallet-sh-rpc-ui/aliaswallet_rpc_ui.sh'" >> /home/$(whoami)/.bash_aliases
+echo "alias ui='/home/$(whoami)/alias-sh-rpc-ui/aliaswallet_rpc_ui.sh'" >> /home/$(whoami)/.bash_aliases
 echo "alias wallet-start='sudo systemctl start aliaswalletd'"                  >> /home/$(whoami)/.bash_aliases
 echo "alias wallet-stop='sudo systemctl stop aliaswalletd'"                    >> /home/$(whoami)/.bash_aliases
 echo "alias wallet-status='sudo systemctl status aliaswalletd'"                >> /home/$(whoami)/.bash_aliases
@@ -43,7 +43,7 @@ echo "alias wallet-status='sudo systemctl status aliaswalletd'"                >
 
 ## Create service aliaswalletd
 ```
-sudo wget https://raw.githubusercontent.com/alias-cash/pi-gen/alias/stage3/01-install-aliaswalletd/files/aliaswalletd.service -O /lib/systemd/system/aliaswalletd.service
+sudo wget https://raw.githubusercontent.com/aliascash/pi-gen/alias/stage3/01-install-aliaswalletd/files/aliaswalletd.service -O /lib/systemd/system/aliaswalletd.service
 ```
 
 Modify entry `User=pi` on `/lib/systemd/system/aliaswalletd.service` according to your used account.
