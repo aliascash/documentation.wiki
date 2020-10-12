@@ -1,7 +1,7 @@
-# How to install the Alias wallet on Ubuntu 18.04
+# How to install the Alias wallet on Ubuntu 18.04 and 20.04
 
 In the following a short description how to install Alias daemon und
-UI wallet on Ubuntu 18.04.
+UI wallet on Ubuntu 18.04 and 20.04.
 
 ## Preparing system
 
@@ -11,22 +11,41 @@ Update package lists and update system:
 sudo apt-get update -y && apt-get upgrade -y
 ```
 
-Install runtime dependencies:
+Depending on your used system, define some versions.
+Ubuntu 18.04:
+```
+boost_version=1.65.1
+libevent_version=2.1-6
+```
+
+Ubuntu 20.04:
+```
+boost_version=1.67.0
+libevent_version=2.1-7
+```
+
+After that, install runtime dependencies:
 
 ```
 sudo apt-get install -y --no-install-recommends \
     ca-certificates \
-    libboost-chrono1.65.1 \
-    libboost-filesystem1.65.1 \
-    libboost-program-options1.65.1 \
-    libboost-thread1.65.1 \
+    libboost-chrono${boost_version} \
+    libboost-filesystem${boost_version} \
+    libboost-program-options${boost_version} \
+    libboost-thread${boost_version} \
     libcap2 \
-    libevent-2.1-6 \
+    libevent-${libevent_version} \
+    libqt5quick5 \
+    libqt5svg5 \
     libqt5webchannel5 \
+    libqt5websockets5 \
+    libqt5webview5 \
+    libqt5webengine5 \
     libtool \
     libseccomp2 \
     obfs4proxy \
-    qtwebengine5-dev \
+    qml-module-qtquick2 \
+    qml-module-qtwebview \
     tor \
     wget
 ```

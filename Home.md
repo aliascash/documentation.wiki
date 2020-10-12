@@ -11,7 +11,7 @@ Here you find documentations, presentations a.s.o.
 
 # How to install Alias?
 
-* [Install on Ubuntu 18.04](./Install-Ubuntu-18.04)
+* [Install on Ubuntu](./Install-Ubuntu)
 * [Install on Windows](./Install-Windows)
 * [Install static binary on Linux](./Install-Linux-Static)
 
