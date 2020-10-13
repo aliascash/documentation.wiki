@@ -8,17 +8,18 @@ UI wallet on Ubuntu 18.04 and 20.04.
 Update package lists and update system:
 
 ```
-sudo apt-get update -y && apt-get upgrade -y
+sudo apt-get update -y && sudo apt-get upgrade -y
 ```
 
-Depending on your used system, define some versions.
-Ubuntu 18.04:
+Depending on your used system, define some version variables.
+
+For Ubuntu 18.04:
 ```
 boost_version=1.65.1
 libevent_version=2.1-6
 ```
 
-Ubuntu 20.04:
+For Ubuntu 20.04:
 ```
 boost_version=1.67.0
 libevent_version=2.1-7
@@ -52,10 +53,29 @@ sudo apt-get install -y --no-install-recommends \
 
 See up2date list of runtime dependencies on corresponding [Dockerfile](https://github.com/aliascash/alias-wallet-base/blob/develop/Ubuntu/Dockerfile_18_04).
 
-## Install Alias binaries
+## Download and verify Alias binaries
 
-To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon)
-from [download](https://download.alias.cash/)
+Download the binary archive from our [download Server](https://download.alias.cash/)
+and verify the archive by comparing it's checksum with the checksum on
+GitHub release area:
+
+```
+cd /tmp/
+wget https://download.alias.cash/files/4.3.0/Alias-4.3.0-03567dc4-Ubuntu-20-04.tgz
+sha256sum Alias-4.3.0-03567dc4-Ubuntu-20-04.tgz
+```
+
+The last command print out the checksum of the given file. For the
+downloaded archive the output looks like this:
+
+```
+04d9369e2d1a4354eff87552d05896c55a5bc839f0dfd2aec632f5e5293ade04  Alias-4.3.0-03567dc4-Ubuntu-20-04.tgz
+```
+
+This checksum **must** be identical to the checksum listed at the end of
+the corresponding [release notes](https://github.com/aliascash/alias-wallet/releases).
+
+To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon),
 just extract the downloaded archive on the filesystem root. The archive
 contains the proper directory structure, so the binaries will be located
 below `/usr/local/bin/`. Please note to update the used download URL with
@@ -64,13 +84,14 @@ the current download URL!
 Here are the steps to do:
 
 ```
-cd /tmp/
-wget https://download.alias.cash/files/4.3.0/Alias-4.3.0-...-Ubuntu-18-04.tgz
 cd /
-sudo tar xzf /tmp/Alias-4.3.0-...-Ubuntu-18-04.tgz
+sudo tar xzf /tmp/Alias-4.3.0-03567dc4-Ubuntu-20-04.tgz
 ```
 
 ## Start UI wallet
 
-On the cmdline (a terminal) you can just type `aliaswallet`
-Now you can use them right from the cmdline.
+On the cmdline (a terminal) you can just type `aliaswallet -version` or
+`aliaswalletd -version`, to check if the binary is able to start.
+
+Now you can use them right from the cmdline and check the available
+options with `aliaswallet -help`.
