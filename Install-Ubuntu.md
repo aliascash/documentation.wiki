@@ -37,6 +37,7 @@ sudo apt-get install -y --no-install-recommends \
     libcap2 \
     libevent-${libevent_version} \
     libqt5quick5 \
+    libqt5quickwidgets5 \
     libqt5svg5 \
     libqt5webchannel5 \
     libqt5websockets5 \
