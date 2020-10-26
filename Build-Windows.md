@@ -36,8 +36,8 @@ follow the steps below.
 
 ### <a name="qt"></a>Qt
 Qt SDK can be found at [https://www.qt.io/download-qt-installer](https://www.qt.io/download-qt-installer).
-Here are the components from Qt SDK that we really need to compile Spectrecoin
-application. Please keep Qt creator selected as well! If MinGW is ticked you
+Here are the components from Qt SDK that we really need to compile Alias wallet
+application. Please keep Qt Creator selected as well! If MinGW is ticked you
 may untick that, unless you need it for other projects.
 
 Select the components from the latest 5.12 release as this is an LTS line.

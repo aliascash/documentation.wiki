@@ -19,6 +19,7 @@ Here you find documentations, presentations a.s.o.
 
 * [Build on Debian](./Build-Debian)
 * [Build on Fedora](./Build-Fedora)
+* [Build on Mac](./Build-Mac)
 * [Build on Ubuntu](./Build-Ubuntu)
 * [Build on Windows](./Build-Windows)
 
