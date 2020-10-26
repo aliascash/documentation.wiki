@@ -33,7 +33,7 @@ With newer versions up to 5.15.1 (at the time of this writing), the build
 will work but we've spot issues with a duplicated task bar icon. So it's
 perfectly fine to stay on the latest 5.12 version.
 
-![Required Qt components](images/Qt_Windows.png)
+![Required Qt components](images/Qt_Mac.png)
 
 
 
@@ -116,7 +116,7 @@ Close the dialog.
 
 With a click on the "Build-Hammer", you can trigger the build:
 
-![Perform build](images/Clion-Build.png)
+![Perform build](images/Clion-Build-Mac.png)
 
 
 ### <a name="build-qt">Build with Qt Creator
