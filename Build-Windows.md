@@ -1,4 +1,4 @@
-# Spectrecoin building from source on Windows
+# Building Alias Wallet on Windows
 
 The goal is to build the whole project using CMake. To do so, just
 follow the steps below.
