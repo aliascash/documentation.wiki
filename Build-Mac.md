@@ -8,7 +8,8 @@ follow the steps below.
   * [Qt](#qt)
 * [Build Alias Wallet](#build)
   * via [cmdline](#build-cmdline)
-  * on [Qt Creator](#build-qt-creator)
+  * on [CLion](#build-clion)
+  * on [Qt Creator](#build-qt)
 
 
 ## <a name="tools"></a>Install required tools and libs
@@ -116,6 +117,12 @@ Close the dialog.
 With a click on the "Build-Hammer", you can trigger the build:
 
 ![Perform build](images/Clion-Build.png)
+
+
+### <a name="build-qt">Build with Qt Creator
+
+To be documented...
+
 
 ## Library Notes
 
