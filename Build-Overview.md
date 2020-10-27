@@ -49,9 +49,10 @@ Afterwards the main wallet build is parameterized in such a way, that these
 prebuild binaries are used and included onto the resulting binary. That means
 for all supported Linux flavours, that there are mostly no other dependencies
 at runtime anymore. So the resulting binary can be put onto a fresh and clean
-new system and it is working. "Mostly" in that sense means, that there is one
-exception: Qt. So if you're using the wallet with the graphical user interface,
-you need to install Qt explicitly, as a static build of Qt is not supported.
+new system and it is working. "Mostly" in that sense means, that there are
+only two exceptions: Tor and Qt. So the only separate packages to install
+are Tor and if you're using the wallet with the graphical user interface, Qt.
+Tor is used "as-is" and static build of Qt is not supported.
 
 Windows and Mac are slightly different regarding their build requirements,
 build behaviour and build output but this is handled by the scripts too.
