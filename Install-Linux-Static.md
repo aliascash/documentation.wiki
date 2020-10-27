@@ -1,11 +1,8 @@
 # How to install Alias wallet daemon and Shell-UI on x86-64 Linux
 
-**This is work in progress, as the refactoring of the whole build to produce
-a static binary is currently on the way.**
-
 In the following a description on how to install static Alias daemon
 and UI wallet. *Static* means that the binary itself has (nearly) no dependencies.
-The following documentation is based on an Ubuntu 18.04 installation named
+The following documentation is based on an Ubuntu 20.04 installation named
 `myStaker` and should easily be adoptable to other x86-64 Linux systems.
 
 Please note the prompts before each command as they states as which user
@@ -33,11 +30,13 @@ root@myStaker:~# apt-get install -y --no-install-recommends \
     unzip \
     wget
 ```
+Alias has only one requirement: Tor. All other packages are required for
+the installation or as they are used by the Shell-UI.
 
 ## Install Alias binaries
 
 To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon)
-from [download](https://download.alias.cash/) just extract the
+from [download](https://alias.cash/wallets/) just extract the
 downloaded archive on the filesystem root. The archive contains the proper
 directory structure, so the binaries will be located below `/usr/local/bin/`.
 Please note to update the used download URL with the current download URL!
@@ -45,11 +44,14 @@ Please note to update the used download URL with the current download URL!
 We're using the archive with the static binaries, which should work on
 every x86-64 Linux system. Here are the steps to do:
 
+Don't forget to replace the download url below with the corresponding one
+for your system!
+
 ```
 root@myStaker:~# cd /tmp/
-root@myStaker:~# wget https://download.alias.cash/files/4.3.0/Alias-4.3.0-static-x86-64.tgz
+root@myStaker:~# wget https://download.alias.cash/files/4.3.0/Alias-4.3.0-03567dc4-Ubuntu-20-04.tgz
 root@myStaker:~# cd /
-root@myStaker:~# sudo tar xzf /tmp/Alias-4.3.0-static-x86-64.tgz
+root@myStaker:~# sudo tar xzf /tmp/Alias-4.3.0-03567dc4-Ubuntu-20-04.tgz
 ```
 
 To check if the daemon is working in general, just check it's version:
@@ -80,8 +82,8 @@ Clone the Shell-UI right from GitHub. Don't forget to switch to the
 
 ```
 root@myStaker:~# su - staker
-staker@myStaker:~$ git clone https://github.com/aliascash/alias-wallet-sh-rpc-ui.git
-Cloning into 'alias-wallet-sh-rpc-ui'...
+staker@myStaker:~$ git clone https://github.com/aliascash/alias-sh-rpc-ui.git
+Cloning into 'alias-sh-rpc-ui'...
 remote: Enumerating objects: 14, done.
 remote: Counting objects: 100% (14/14), done.
 remote: Compressing objects: 100% (10/10), done.
@@ -102,11 +104,11 @@ staker@myStaker:~$
 Create aliases for easy ui handling and updating:
 
 ```
-staker@myStaker:~$ echo "alias ui='~/alias-wallet-sh-rpc-ui/aliaswallet_rpc_ui.sh'"                                 >> .bash_aliases
-staker@myStaker:~$ echo "alias update-ui='cd ~/alias-wallet-sh-rpc-ui ; git reset --hard HEAD ; git pull ; cd -'"   >> .bash_aliases
-staker@myStaker:~$ echo "alias wallet-start='sudo service aliaswalletd start'"                                      >> .bash_aliases
-staker@myStaker:~$ echo "alias wallet-stop='sudo service aliaswalletd stop'"                                        >> .bash_aliases
-staker@myStaker:~$ echo "alias wallet-status='sudo service aliaswalletd status'"                                    >> .bash_aliases
+staker@myStaker:~$ echo "alias ui='~/alias-sh-rpc-ui/aliaswallet_rpc_ui.sh'"                                 >> .bash_aliases
+staker@myStaker:~$ echo "alias update-ui='cd ~/alias-sh-rpc-ui ; git reset --hard HEAD ; git pull ; cd -'"   >> .bash_aliases
+staker@myStaker:~$ echo "alias wallet-start='sudo systemctl start aliaswalletd'"                             >> .bash_aliases
+staker@myStaker:~$ echo "alias wallet-stop='sudo systemctl stop aliaswalletd'"                               >> .bash_aliases
+staker@myStaker:~$ echo "alias wallet-status='sudo systemctl status aliaswalletd'"                           >> .bash_aliases
 ```
 
 After the next login as `staker` you have the following aliases available:
@@ -157,9 +159,9 @@ After=network.target
 
 [Service]
 ExecStart=/usr/local/bin/aliaswalletd -daemon -pid=/run/aliaswalletd/aliaswalletd.pid -debug
-# Creates /run/aliaswalletd owned by pi
+# Creates /run/aliaswalletd owned by staker
 RuntimeDirectory=aliaswalletd
-User=pi
+User=staker
 Type=forking
 PIDFile=/run/aliaswalletd/aliaswalletd.pid
 Restart=on-failure
@@ -187,6 +189,8 @@ MemoryDenyWriteExecute=true
 [Install]
 WantedBy=multi-user.target
 ```
+
+If you're using a different account, you need to update lines 7 and 9!
 
 Enable service and check status:
 
