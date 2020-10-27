@@ -17,19 +17,15 @@ Install build time dependencies:
 dnf install -y \
     autoconf \
     automake \
-    boost-devel \
+    cmake \
     gcc-c++ \
     git \
     less \
     libcap-devel \
-    libevent-devel \
     libseccomp-devel \
-    libtool \
-    libzstd-devel \
     make \
     mc \
     openssh-clients \
-    openssl-devel \
     patch \
     pkg-config \
     qt5 \
@@ -63,20 +59,17 @@ The latest version can be found [here](https://github.com/aliascash/alias-wallet
   ```
 * Perform the build
   ```
-  » patch < Docker/Fedora/QT5BinaryPath.patch
-  » ./autogen.sh
-  » ./configure --enable-gui --with-qt5=/usr/include/qt5
-  » make
+  » ./scripts/cmake-build.sh -g
   ```
 
 The two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon) can be
-found in the directory `src` afterwards.
+found in the directory `cmake-build-cmdline/aliaswallet/src/` afterwards.
 
 To install them, just do this:
 
 ```
-cp src/aliaswallet /usr/local/bin/aliaswallet
-cp src/aliaswalletd /usr/local/bin/aliaswalletd
+cp cmake-build-cmdline/aliaswallet/src/aliaswallet  /usr/local/bin/aliaswallet
+cp cmake-build-cmdline/aliaswallet/src/aliaswalletd /usr/local/bin/aliaswalletd
 ```
 
 Now you can use them right from the cmdline.

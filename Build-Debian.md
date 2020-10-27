@@ -24,9 +24,7 @@ apt-get install -y --no-install-recommends \
     g++-7 \
     git \
     less \
-    libboost1.67-all-dev \
     libcap-dev \
-    libevent-dev \
     libqt5network5 \
     libqt5quick5 \
     libqt5quickwidgets5 \
@@ -38,7 +36,6 @@ apt-get install -y --no-install-recommends \
     libseccomp-dev \
     libssl-dev \
     libtool \
-    libz-dev \
     locales \
     make \
     mc \
@@ -80,9 +77,7 @@ apt-get install -y --no-install-recommends \
     ca-certificates \
     git \
     less \
-    libboost1.67-all-dev \
     libcap-dev \
-    libevent-dev \
     libqt5network5 \
     libqt5quick5 \
     libqt5quickwidgets5 \
@@ -94,12 +89,9 @@ apt-get install -y --no-install-recommends \
     libseccomp-dev \
     libssl-dev \
     libtool \
-    libz-dev \
     locales \
     make \
     mc \
-    mingw-w64 \
-    mingw-w64-x86-64-dev \
     openssh-client \
     pkg-config \
     qt5-default \
@@ -152,22 +144,20 @@ The latest version can be found [here](https://github.com/aliascash/alias-wallet
   ```
 * Perform the build
   ```
-  » ./autogen.sh
-  » ./configure --enable-gui
-  » make
+  » ./scripts/cmake-build.sh -g
   ```
 
 Please note that there might be issues with the Ui on Debian Stretch. This is already
 addressed with issue [#33](https://github.com/aliascash/alias-wallet/issues/33).
 
 The two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon) can be
-found in the directory `src` afterwards.
+found in the directory `cmake-build-cmdline/aliaswallet/src/` afterwards.
 
 To install them, just do this:
 
 ```
-cp src/aliaswallet /usr/local/bin/aliaswallet
-cp src/aliaswalletd /usr/local/bin/aliaswalletd
+cp cmake-build-cmdline/aliaswallet/src/aliaswallet  /usr/local/bin/aliaswallet
+cp cmake-build-cmdline/aliaswallet/src/aliaswalletd /usr/local/bin/aliaswalletd
 ```
 
 Now you can use them right from the cmdline.

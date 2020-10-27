@@ -5,6 +5,7 @@ follow the steps below.
 
 * [Install required tools and libs](#tools)
   * [Git](#git)
+  * [Homebrew](#homebrew)
   * [Qt](#qt)
 * [Build Alias Wallet](#build)
   * via [cmdline](#build-cmdline)
@@ -22,6 +23,30 @@ follow the steps below.
 * Just install it with default settings. ;-)
 
 
+
+### <a name="homebrew"></a>Homebrew
+
+* See https://brew.sh/ and install according to the description there.
+* Install Boost and BerkeleyDB as described below.
+
+#### Boost
+We're using the latest Boost version but what brew will install per default
+is "too new" in regard to the supported Mac OS version. So Boost must be
+installed this way:
+
+```
+curl -L \
+    https://bintray.com/homebrew/bottles/download_file?file_path=boost-1.74.0.high_sierra.bottle.tar.gz \
+    -o boost-1.74.0.high_sierra.bottle.tar.gz
+brew install -f boost-1.74.0.high_sierra.bottle.tar.gz
+```
+
+#### BerkeleyDB
+We need BerkeleyDB v4, so the installation must be pinned to this version:
+
+```
+brew install berkeley-db@4
+```
 
 ### <a name="qt"></a>Qt
 Qt SDK can be found at [https://www.qt.io/download-qt-installer](https://www.qt.io/download-qt-installer).

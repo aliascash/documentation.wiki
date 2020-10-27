@@ -17,6 +17,7 @@ Here you find documentations, presentations a.s.o.
 
 # How to build Alias?
 
+* Please read first: [Build Overview](./Build-Overview)
 * [Build on Debian](./Build-Debian)
 * [Build on Fedora](./Build-Fedora)
 * [Build on Mac](./Build-Mac)
