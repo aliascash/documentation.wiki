@@ -33,6 +33,11 @@ root@myStaker:~# apt-get install -y --no-install-recommends \
 Alias has only one requirement: Tor. All other packages are required for
 the installation or as they are used by the Shell-UI.
 
+**A Hint regarding Tor:** The Tor version must be at least 3.x! You can check
+this on the cmdline with `tor --version`. So i. e. if you're on Debian Stretch,
+you need to install Tor from Stretch-Backports as the default version is 2.x,
+which is too old.
+
 ## Install Alias binaries
 
 To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon)
