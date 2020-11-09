@@ -18,8 +18,10 @@ Install build time dependencies:
 apt-get install -y --no-install-recommends \
     autoconf \
     automake \
+    autopoint \
     build-essential \
     ca-certificates \
+    cmake \
     g++ \
     git \
     less \
