@@ -8,6 +8,9 @@ The following documentation is based on an Ubuntu 20.04 installation named
 Please note the prompts before each command as they states as which user
 the commands should be executed.
 
+**Attention: This is work in progress, as the static version is not officially
+released!**
+
 ## Preparing system
 
 Update package lists and update system:
@@ -16,6 +19,7 @@ Update package lists and update system:
 root@myStaker:~# apt-get update -y && apt-get upgrade -y
 ```
 
+### Without Graphical UI but Shell-UI
 Install some dependencies and convenience tools
 
 ```
@@ -41,29 +45,30 @@ which is too old.
 ## Install Alias binaries
 
 To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon)
-from [download](https://alias.cash/wallets/) just extract the
-downloaded archive on the filesystem root. The archive contains the proper
-directory structure, so the binaries will be located below `/usr/local/bin/`.
+just extract the downloaded archive on the filesystem root. The archive contains
+the proper directory structure, so the binaries will be located below `/usr/local/bin/`.
 Please note to update the used download URL with the current download URL!
 
-We're using the archive with the static binaries, which should work on
-every x86-64 Linux system. Here are the steps to do:
+As the static built version is currently not officially released, we're using
+a version from the develop branch right from Github.
 
-Don't forget to replace the download url below with the corresponding one
-for your system!
+The binaries are static in the sense of their requirements but there are
+still dedicated versions for the supported Linux distribution. Don't forget
+to replace the download url below with the corresponding one for your system,
+you can find them on https://github.com/aliascash/alias-wallet/releases
 
 ```
 root@myStaker:~# cd /tmp/
-root@myStaker:~# wget https://download.alias.cash/files/4.3.0/Alias-4.3.0-03567dc4-Ubuntu-20-04.tgz
+root@myStaker:~# wget https://github.com/aliascash/alias-wallet/releases/download/Build299/Alias-Build299-4b4dcc33-Ubuntu-20-04.tgz
 root@myStaker:~# cd /
-root@myStaker:~# sudo tar xzf /tmp/Alias-4.3.0-03567dc4-Ubuntu-20-04.tgz
+root@myStaker:~# sudo tar xzf /tmp/Alias-Build299-4b4dcc33-Ubuntu-20-04.tgz
 ```
 
 To check if the daemon is working in general, just check it's version:
 
 ```
 root@myStaker:~# aliaswalletd -version
-v4.3.0...
+v4.3.1...
 ```
 
 ## Create account
