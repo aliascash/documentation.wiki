@@ -107,7 +107,7 @@ Create working directory with default configuration:
 
 ```
 staker@myStaker:~$ mkdir .aliaswallet
-staker@myStaker:~$ cp alias-wallet-sh-rpc-ui/sample_config_daemon/alias.conf .aliaswallet/
+staker@myStaker:~$ cp alias-sh-rpc-ui/sample_config_daemon/alias.conf .aliaswallet/
 staker@myStaker:~$
 ```
 
