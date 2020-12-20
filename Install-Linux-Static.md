@@ -1,15 +1,12 @@
 # How to install Alias wallet daemon and Shell-UI on x86-64 Linux
 
-In the following a description on how to install static Alias daemon
-and UI wallet. *Static* means that the binary itself has (nearly) no dependencies.
+In the following a description on how to install Alias daemon and UI wallet.
+
 The following documentation is based on an Ubuntu 20.04 installation named
 `myStaker` and should easily be adoptable to other x86-64 Linux systems.
 
 Please note the prompts before each command as they states as which user
 the commands should be executed.
-
-**Attention: This is work in progress, as the static version is not officially
-released!**
 
 ## Preparing system
 
@@ -37,9 +34,9 @@ root@myStaker:~# apt-get install -y --no-install-recommends \
 Alias has only one requirement: Tor. All other packages are required for
 the installation or as they are used by the Shell-UI.
 
-**A Hint regarding Tor:** The Tor version must be at least 3.x! You can check
+**A Hint regarding Tor:** The Tor version must be at least 0.4.x! You can check
 this on the cmdline with `tor --version`. So i. e. if you're on Debian Stretch,
-you need to install Tor from Stretch-Backports as the default version is 2.x,
+you need to install Tor from Stretch-Backports as the default version is 0.3.x,
 which is too old.
 
 ## Install Alias binaries
@@ -49,19 +46,16 @@ just extract the downloaded archive on the filesystem root. The archive contains
 the proper directory structure, so the binaries will be located below `/usr/local/bin/`.
 Please note to update the used download URL with the current download URL!
 
-As the static built version is currently not officially released, we're using
-a version from the develop branch right from Github.
-
 The binaries are static in the sense of their requirements but there are
 still dedicated versions for the supported Linux distribution. Don't forget
 to replace the download url below with the corresponding one for your system,
-you can find them on https://github.com/aliascash/alias-wallet/releases
+you can find them on https://alias.cash/wallets
 
 ```
 root@myStaker:~# cd /tmp/
-root@myStaker:~# wget https://github.com/aliascash/alias-wallet/releases/download/Build299/Alias-Build299-4b4dcc33-Ubuntu-20-04.tgz
+root@myStaker:~# wget https://download.alias.cash/files/4.3.1/Alias-4.3.1-425be867-Ubuntu-20-04.tgz
 root@myStaker:~# cd /
-root@myStaker:~# sudo tar xzf /tmp/Alias-Build299-4b4dcc33-Ubuntu-20-04.tgz
+root@myStaker:~# sudo tar xzf /tmp/Alias-4.3.1-425be867-Ubuntu-20-04.tgz
 ```
 
 To check if the daemon is working in general, just check it's version:
