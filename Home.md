@@ -4,7 +4,6 @@ Here you find documentations, presentations a.s.o.
 
 * [Use Alias Docker image](./Use-Alias-Dockerimage)
 * [Install Alias Raspberry Pi Image](./Setup-Raspberry-Pi)
-* [Install Shell-UI on existing Raspbian system](./SH-UI-On-Existing-Raspbian)
 * Blockchain corrupted? Wallet not starting? [How to repair!](./Repair-Corrupt-Local-Blockchain)
 * Fluent in a different language? [Help translate Shell-UI](./SH-UI-Translation)!
 * More to be come...
