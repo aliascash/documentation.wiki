@@ -80,3 +80,8 @@ cp cmake-build-cmdline/aliaswallet/src/aliaswalletd /usr/local/bin/aliaswalletd
 ```
 
 Now you can use them right from the cmdline.
+
+Please refer to these additional documentations regarding the installation:
+
+* [Install daemon with Shell-UI on Linux](./Install-Linux-Daemon)
+* [Install wallet on Linux](./Install-Linux-UI)

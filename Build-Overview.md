@@ -65,3 +65,8 @@ according to your operating system:
 * [Build on Mac](./Build-Mac)
 * [Build on Ubuntu](./Build-Ubuntu)
 * [Build on Windows](./Build-Windows)
+
+After the build comes the installation. For this, see here:
+
+* [Install daemon with Shell-UI on Linux](./Install-Linux-Daemon)
+* [Install wallet on Linux](./Install-Linux-UI)
