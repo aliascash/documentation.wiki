@@ -10,7 +10,8 @@ Here you find documentations, presentations a.s.o.
 
 # How to install Alias?
 
-* [Install on Linux](./Install-Linux)
+* [Install daemon with Shell-UI on Linux](./Install-Linux-Daemon)
+* [Install wallet on Linux](./Install-Linux-UI)
 * [Install on Windows](./Install-Windows)
 
 # How to build Alias?
