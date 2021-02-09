@@ -105,7 +105,7 @@ apt-get install -y --no-install-recommends \
 
 The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
-### Activate testing repo
+#### Activate testing repo
 
 This is required to compile with language level C++17, for which we need gcc7.
 
@@ -116,7 +116,7 @@ content:
 deb http://http.us.debian.org/debian/ testing non-free contrib main
 ```
 
-### Install C++17 build tools
+#### Install C++17 build tools
 
 Update package repositories and install tools. Attention, no upgrade here as
 this would also upgrade previously installed components! At the moment we need
@@ -146,8 +146,13 @@ The latest version can be found [here](https://github.com/aliascash/alias-wallet
   ```
 * Perform the build
   ```
-  » ./scripts/cmake-build.sh -g
+  » ./scripts/cmake-build.sh -g -s
   ```
+
+For further build options, have a look at the output of
+```
+» ./scripts/cmake-build.sh -h
+```
 
 Please note that there might be issues with the Ui on Debian Stretch. This is already
 addressed with issue [#33](https://github.com/aliascash/alias-wallet/issues/33).
