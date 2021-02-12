@@ -63,14 +63,14 @@ you need to perform the following steps:
 6. Push changes with `git push`
 
 If you're finished, you should open an pull request to the upstream repository
-[alias-wallet-sh-rpc-ui](https://github.com/aliascash/alias-wallet-sh-rpc-ui).
+[alias-sh-rpc-ui](https://github.com/aliascash/alias-sh-rpc-ui).
 We can prove the pull request and if there are no issues, your work will be integrated.
 
 ## Translate manually
 If you're not familiar with Git, you can just use the manual way:
 1. Download an existing translation file like
-   1. [ui_content_de.sh](https://raw.githubusercontent.com/alias-cash/alias-wallet-sh-rpc-ui/improvements/include/ui_content_en.sh)
-   1. [ui_content_en.sh](https://raw.githubusercontent.com/alias-cash/alias-wallet-sh-rpc-ui/improvements/include/ui_content_en.sh)
+   1. [ui_content_de.sh](https://raw.githubusercontent.com/alias-cash/alias-sh-rpc-ui/improvements/include/ui_content_en.sh)
+   1. [ui_content_en.sh](https://raw.githubusercontent.com/alias-cash/alias-sh-rpc-ui/improvements/include/ui_content_en.sh)
 2. Copy it with a new name according to the new language, i. e. `ui_content_cz.sh` for a
    czech version.
 3. Translate the values into your choosen language.
