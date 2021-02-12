@@ -49,7 +49,7 @@ It would be the easiest way to improve the translations directly on Git. To go t
 you need to perform the following steps:
 
 1. If not already existing, create a GitHub account
-2. Fork the Git repository [alias-wallet-sh-rpc-ui](https://github.com/aliascash/alias-wallet-sh-rpc-ui)
+2. Fork the Git repository [alias-sh-rpc-ui](https://github.com/aliascash/alias-sh-rpc-ui)
 3. Translate with one of the following methods:
    1. Improve existing translation files by modifying the files with the naming
       schema `include/ui_content_<language>.sh`. The part `<language>` contains
