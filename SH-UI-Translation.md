@@ -59,7 +59,7 @@ you need to perform the following steps:
       the part `<language>` must be replaced with the short name of the language
       like `fr` for french.
 4. Add the changes to the Git index with `git add include/ui_content_<language>.sh`
-5. Commit with `git commit -m "Added/improved translation for <language>`
+5. Commit with `git commit -m "Added/improved translation for <language>"`
 6. Push changes with `git push`
 
 If you're finished, you should open an pull request to the upstream repository
