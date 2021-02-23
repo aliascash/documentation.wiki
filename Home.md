@@ -5,7 +5,7 @@ Here you find documentations, presentations a.s.o.
 * [Use Alias Docker image](./Use-Alias-Dockerimage)
 * [Install Alias Raspberry Pi Image](./Setup-Raspberry-Pi)
 * Blockchain corrupted? Wallet not starting? [How to repair!](./Repair-Corrupt-Local-Blockchain)
-* Fluent in a different language? [Help translate Shell-UI](./SH-UI-Translation)!
+* Fluent in a different language? [Help with translations](./Translation)!
 * More to be come...
 
 # How to install Alias?
