@@ -25,11 +25,11 @@ on the navigation on the left.
 You can download (pull) the desired version of the image using the following command:
 
 ```
-$ docker pull alias-cash/docker-aliaswalletd:<version>
+$ docker pull aliascash/docker-aliaswalletd:<version>
 ```
 
 Please replace `version` with the version you like to run. The available versions are visible on the
-[corresponding project on DockerHub](https://cloud.docker.com/u/alias-cash/repository/docker/alias-cash/docker-aliaswalletd).
+[corresponding project on DockerHub](https://hub.docker.com/repository/docker/aliascash/docker-aliaswalletd).
 If you use *latest*, you will always use the bleeding edge version, as with `docker pull ...` the
 lastest version will be pulled. If you define a dedicated version, you will stay on that particular
 version until you manually change the used version to a new one.
@@ -167,7 +167,7 @@ data volume:
     -v alias-wallet-data:/alias-wallet/ \
     -p 8332:8332 \
     -d \
-    alias-cash/docker-aliaswalletd:<version>
+    aliascash/docker-aliaswalletd:<version>
 ```
 
 ## Use the Shell-UI
@@ -237,7 +237,7 @@ $ docker run \
     -e RPCPASSWORD=mysecretrpcpassword \
     -v alias-wallet-data:/alias-wallet \
     -d \
-    alias-cash/docker-aliaswalletd:<version>
+    aliascash/docker-aliaswalletd:<version>
 ```
 
 All other entries on the config file will be created with default values.

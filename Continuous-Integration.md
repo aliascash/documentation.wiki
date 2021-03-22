@@ -24,7 +24,7 @@ installed.
 
 To bring up everything smoothly and easy to update, we forked the GitHub project
 _docker-jenkins-nginx-letsencrypt_ into
-[alias-cash/docker-jenkins-nginx-letsencrypt](https://github.com/aliascash/docker-jenkins-nginx-letsencrypt)
+[aliascash/docker-jenkins-nginx-letsencrypt](https://github.com/aliascash/docker-jenkins-nginx-letsencrypt)
 and customized it slightly to our needs:
 * Updated hostname entries
 * Using named volume for Jenkins home directory
