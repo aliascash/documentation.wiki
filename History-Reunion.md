@@ -87,7 +87,15 @@ A dedicated Github functionality is the handling of release artifacts. They are 
 
 To handle this as least invasive as possible we renamed and archived the original Alias repository as [alias-wallet-archived](https://github.com/aliascash/alias-wallet-archived). So this repository is readonly but still has the "old" history including the original hashes, tags and released artifacts at their release tags.
 
-After the rename of the original repository a new repository was created by using the original name `alias-wallet`. With this all external references to the main repository stay intact. The reunited history was pushed to the new repository afterwards and now the main repository contains the full history back to the real initial commit:
+After the rename of the original repository a new repository was created by using the original name `alias-wallet`. With this all external references to the main repository stay intact. The reunited history was pushed to the new repository afterwards using a new remote:
+
+```
+git remote remove origin
+git remote add github git@github.com:aliascash/alias-wallet.git
+git push --mirror github
+```
+
+Now the new main repository contains the full history back to the real initial commit:
 
 ```
 commit 4405b78d6059e536c36974088a8ed4d9f0f29898
