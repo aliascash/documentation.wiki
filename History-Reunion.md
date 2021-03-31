@@ -17,7 +17,7 @@ Date:   Sun Oct 30 21:28:58 2016 +0000
     Initial Commit
 ```
 
-To find the connecting point in time with our ancestor project [ShadowCash](https://github.com/shadowproject/shadow), we need to find the last commit in time on their repository before the first commit on our repository. As the whole refactoring from *Shadow* to *Spectrecoin* might take some time it is possible, that the last Shadow commit in the timeline is *not* the state which was used as the base for the initial commit.
+To find the connecting point in time with our ancestor project [ShadowCash](https://github.com/shadowproject/shadow), we need to find the last commit in time on their repository before the first commit on our repository. As the whole refactoring from *Shadow* to *Spectrecoin* might took some time it is possible, that the last Shadow commit in the timeline is *not* the state which was used as the base for the initial Spectrecoin commit.
 
 So we checked the last commits on the ShadowCash master branch backwards in time before 2016-10-30. In a graphical view it looks like this:
 
@@ -29,7 +29,7 @@ The highlighted commit on top, [27ce3db0 from 2016-10-28 08:24](https://github.c
 
 The *reconnect* of our history with the ShadowCash history requires some special Git steps. Beside default Git functionality one extension is used: [git-filter-repo](https://github.com/newren/git-filter-repo). This extension is exactly for operations on the Git history. For more details see the linked webpage.
 
-**As a result of this reunion all Git hashes of our own history will change!** How we handle this will be explained later.
+**As a result of this reunion all Git hashes of our own history will change!** How we handle this organizationally will be explained later.
 
 The following tasks were performed:
 
@@ -78,7 +78,30 @@ After these steps were done, the new reunited history looks like this:
 
  ![Reunited history](images/HistoryReunion02.png)
 
-The technical part of the history reunion is finished at this point. The next steps handle this refactoring on Github.
+The technical part of the history reunion is finished at this point. The next chapter explains the performed changes on Github.
+
 
 ## Changes on Github
-tbd...
+
+A dedicated Github functionality is the handling of release artifacts. They are attached or "pinned" to a tag on the Git repository and in our case this step is fully automated out of the continuous integration builds. But if a tag is removed a/o recreated on a different hash, the attached artifacts get lost. Additionally our build artifacts contain a Git hash in their name. This is the hash from which the artifacts were build but after the history reunion they will no longer match to a Git hash.
+
+To handle this as least invasive as possible we renamed and archived the original Alias repository as [alias-wallet-archived](https://github.com/aliascash/alias-wallet-archived). So this repository is readonly but still has the "old" history including the original hashes, tags and released artifacts at their release tags.
+
+After the rename of the original repository a new repository was created by using the original name `alias-wallet`. With this all external references to the main repository stay intact. The reunited history was pushed to the new repository afterwards and now the main repository contains the full history back to the real initial commit:
+
+```
+commit 4405b78d6059e536c36974088a8ed4d9f0f29898
+Author: sirius-m <sirius-m@1a98c847-1fd6-4fd8-948a-caf3550aa51b>
+Date:   Sun Aug 30 03:46:39 2009 +0000
+
+    First commit
+```
+
+Also all the tags still exist but they have changed hashes because of the rewritten history and they contain no release artifacts as it's a "new" repository, even if the content is dated way back. The last step to do was to point from the now empty releases on the new repository to the releases on the archived repository. For this we put a link on all 3.x and 4.x releases, which point to the corresponding release on the archived repository.
+
+The first release based on the reunited repository was 4.4.0 from 2021-??-?? and the artifacts of this release are located on the corresponding release tag as usual.
+
+
+## What's next?
+
+If you have a fork of the original repository, we suggest to rename the fork too. After that you should create a new fork from the new and history-reunited repository.
