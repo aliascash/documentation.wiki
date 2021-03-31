@@ -1,6 +1,6 @@
 # Alias development history reunion
 
-**WIP, not finished yet!**
+**This task is not yet done, even if the document sounds like that!**
 
 The project was started back in 2016. The initial commit was aa80c202, which was unfortunately performed exactly as that: An initial commit on an empty respository instead of a modifying commit on a forked repository. So we have had no real connection to our ancestor projects, from which our project was forked content wise.
 
