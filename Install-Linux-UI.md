@@ -32,7 +32,9 @@ root@myStaker:~# apt-get install -y \
 
 ##  Install Tor:
 
-For Ubuntu 18.04:
+Alias requires Tor version 0.4 or newer. The default version for Ubuntu 18.04 is 0.3.2, which is too old. Because of this you need to install Tor using the following installation steps, which use the up2date package right from the Tor site.
+
+So for Ubuntu 18.04:
 ```sh
 root@myStaker:~# echo "deb https://deb.torproject.org/torproject.org bionic main"      > /etc/apt/sources.list.d/tor.list
 root@myStaker:~# echo "deb-src https://deb.torproject.org/torproject.org bionic main" >> /etc/apt/sources.list.d/tor.list
