@@ -94,6 +94,7 @@ root@myStaker:~# su - staker
 staker@myStaker:~$ cd ~
 staker@myStaker:~$ wget https://download.alias.cash/files/bootstrap/BootstrapChain.zip
 ...
+staker@myStaker:~$ mkdir ~/.aliaswallet/
 staker@myStaker:~$ cd ~/.aliaswallet/
 staker@myStaker:~/.aliaswallet$ unzip ~/BootstrapChain.zip
 Archive:  ~/BootstrapChain.zip
