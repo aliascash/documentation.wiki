@@ -87,9 +87,10 @@ root@myStaker:~#
 
 ## Install bootstrap blockchain data
 
-Now download and extract the bootstrap blockchain:
+Now switch to the new account to download and extract the bootstrap blockchain:
 
 ```
+root@myStaker:~# su - staker
 staker@myStaker:~$ cd ~
 staker@myStaker:~$ wget https://download.alias.cash/files/bootstrap/BootstrapChain.zip
 ...
