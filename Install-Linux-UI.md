@@ -5,14 +5,14 @@ In the following a description on how to install Alias wallet on Ubuntu 18.04.
 ## Preparing system
 Update package lists and update system:
 
-```
+```sh
 root@myStaker:~# apt-get update -y && apt-get upgrade -y
 ```
 
 ## Install dependencies
 Install some dependencies and convenience tools
 
-```
+```sh
 apt-get update
 apt-get install -y \
 	apt-transport-https \
@@ -33,7 +33,7 @@ apt-get install -y \
 ##  Install Tor:
 
 For Ubuntu 18.04:
-```
+```sh
 echo "deb https://deb.torproject.org/torproject.org bionic main"      > /etc/apt/sources.list.d/tor.list
 echo "deb-src https://deb.torproject.org/torproject.org bionic main" >> /etc/apt/sources.list.d/tor.list
 
@@ -57,7 +57,7 @@ still dedicated versions for the supported Linux distribution. Don't forget
 to replace the download url below with the corresponding one for your system,
 you can find them on https://alias.cash/wallets
 
-```
+```sh
 root@myStaker:~# cd /tmp/
 root@myStaker:~# wget https://download.alias.cash/files/4.3.1/Alias-4.3.1-425be867-Ubuntu-20-04.tgz
 root@myStaker:~# cd /
@@ -66,7 +66,7 @@ root@myStaker:~# sudo tar xzf /tmp/Alias-4.3.1-425be867-Ubuntu-20-04.tgz
 
 To check if the daemon is working in general, just check it's version:
 
-```
+```sh
 root@myStaker:~# aliaswalletd -version
 v4.3.1...
 ```
@@ -75,7 +75,7 @@ v4.3.1...
 
 At first we create the account, which should be used to run the wallet:
 
-```
+```sh
 root@myStaker:~# groupadd staker
 root@myStaker:~# useradd --create-home --shell /bin/bash --gid staker staker
 root@myStaker:~# passwd staker
@@ -89,7 +89,7 @@ root@myStaker:~#
 
 Now switch to the new account to download and extract the bootstrap blockchain:
 
-```
+```sh
 root@myStaker:~# su - staker
 staker@myStaker:~$ cd ~
 staker@myStaker:~$ wget https://download.alias.cash/files/bootstrap/BootstrapChain.zip
@@ -107,6 +107,6 @@ staker@myStaker:~/.aliaswallet$
 
 After that you can start the wallet by executing `aliaswallet`:
 
-```
+```sh
 staker@myStaker:~$ aliaswallet
 ```
