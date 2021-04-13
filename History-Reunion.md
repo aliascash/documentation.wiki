@@ -71,14 +71,14 @@ git filter-repo \
 
 `git filter-repo --refs` expects revision ranges and tags to handle:
 * The first entry is the the range starting at 436f3329 up to HEAD.
-* The second step is a shell onelines, which extracts all branch names and creates an entry for each of them in the form `436f3329..<branch-name>`. The sed statement in there is used to remove the marker of the current branch.
+* The second step is a shell oneliner, which extracts all branch names and creates an entry for each of them in the form `436f3329..<branch-name>`. The sed statement in there is used to remove the marker of the current branch.
 * The third entry creates the list of all tags
 
 After these steps were done, the new reunited history looks like this:
 
  ![Reunited history](images/HistoryReunion02.png)
 
-The technical part of the history reunion is finished at this point. The next chapter explains the performed changes on Github.
+The technical part of the history reunion is finished at this point. The next chapter explains the performed organizational changes on Github.
 
 
 ## Changes on Github
