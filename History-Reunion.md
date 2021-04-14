@@ -85,7 +85,7 @@ The technical part of the history reunion is finished at this point. The next ch
 
 A dedicated Github functionality is the handling of release artifacts. They are attached or "pinned" to a tag on the Git repository and in our case this step is fully automated out of the continuous integration builds. But if a tag is removed a/o recreated on a different hash, the attached artifacts get lost. Additionally our build artifacts contain a Git hash in their name. This is the hash from which the artifacts were build but after the history reunion they will no longer match to a Git hash.
 
-To handle this as least invasive as possible we renamed and archived the original Alias repository as [alias-wallet-archived](https://github.com/aliascash/alias-wallet-archived). So this repository is readonly but still has the "old" history including the original hashes, tags and released artifacts at their release tags.
+To handle this as least invasive as possible we renamed and archived the original Alias repository as [alias-wallet-archive](https://github.com/aliascash/alias-wallet-archive). So this repository is readonly but still has the "old" history including the original hashes, tags and released artifacts at their release tags.
 
 After the rename of the original repository a new repository was created by using the original name `alias-wallet`. With this all external references to the main repository stay intact. The reunited history was pushed to the new repository afterwards using a new remote:
 
