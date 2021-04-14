@@ -1,10 +1,8 @@
 # Alias development history reunion
 
-**This task is not yet done, even if the document sounds like that!**
-
 The project was started back in 2016. The initial commit was aa80c202, which was unfortunately performed exactly as that: An initial commit on an empty respository instead of a modifying commit on a forked repository. So we have had no real connection to our ancestor projects, from which our project was forked content wise.
 
-To fix this we performed some changes on the project structure, which will be explained here.
+To fix this we performed some changes on the project structure, which will be explained here. All these steps were done on 2021-04-14.
 
 ## Find used code base on ShadowCash repository
 The initial commit on the *Alias* repository, which was named *Spectrecoin* at that time, was this one:
@@ -83,6 +81,8 @@ The technical part of the history reunion is finished at this point. The next ch
 
 ## Changes on Github
 
+### Handling of release artifacts
+
 A dedicated Github functionality is the handling of release artifacts. They are attached or "pinned" to a tag on the Git repository and in our case this step is fully automated out of the continuous integration builds. But if a tag is removed a/o recreated on a different hash, the attached artifacts get lost. Additionally our build artifacts contain a Git hash in their name. This is the hash from which the artifacts were build but after the history reunion they will no longer match to a Git hash.
 
 To handle this as least invasive as possible we renamed and archived the original Alias repository as [alias-wallet-archived](https://github.com/aliascash/alias-wallet-archived). So this repository is readonly but still has the "old" history including the original hashes, tags and released artifacts at their release tags.
@@ -109,6 +109,9 @@ Also all the tags still exist but they have changed hashes because of the rewrit
 
 The first release based on the reunited repository was 4.4.0 from 2021-??-?? and the artifacts of this release are located on the corresponding release tag as usual.
 
+### Issues
+
+All open issues were moved from the old repository to the new one. The only drawback with this is the re-numbering of them on the new repository. So we migrated the issues starting by the oldest open issue up to the newest. On the new repository they are now renumbered starting from scratch. Because of this we [modified the links](https://github.com/aliascash/alias-wallet/commit/14b272477b1271b7c40da85e1905950b47bbc490) on the release notes to point on all mentioned tickets to the archive repository.
 
 ## What's next?
 
