@@ -37,6 +37,7 @@ apt-get install -y --no-install-recommends \
     libseccomp-dev \
     libssl-dev \
     libtool \
+    libz-dev \
     locales \
     make \
     mc \
@@ -44,6 +45,7 @@ apt-get install -y --no-install-recommends \
     pkg-config \
     qt5-default \
     qtbase5-dev \
+    qttools5-dev \
     qttools5-dev-tools \
     qtwebengine5-dev \
     wget
