@@ -87,15 +87,35 @@ A dedicated Github functionality is the handling of release artifacts. They are 
 
 To handle this as least invasive as possible we renamed and archived the original Alias repository as [alias-wallet-archive](https://github.com/aliascash/alias-wallet-archive). So this repository is readonly but still has the "old" history including the original hashes, tags and released artifacts at their release tags.
 
-After the rename of the original repository a new repository was created by using the original name `alias-wallet`. With this all external references to the main repository stay intact. The reunited history was pushed to the new repository afterwards using a new remote:
+### Full history including fork relationship
+Github can't setup a fork relationship on a repository, which wasn't created using Github's fork functionality. To handle this we created a real fork of [ShadowCash](https://github.com/shadowproject/shadow) and removed all branches except `master` on that fork. After that we finalized the history reunion with the following steps:
 
 ```
-git remote remove origin
-git remote add github git@github.com:aliascash/alias-wallet.git
-git push --mirror github
+git clone git@github.com:aliascash/shadow.git
+cd shadow
+git reset --hard 436f3329
+git push --force
 ```
 
-Now the new main repository contains the full history back to the real initial commit:
+After these steps the HEAD of the repository is at the last commit before our development starts back in 2016.
+
+Now we added the fork repo as a new remote to the repository with the reunited history and pushed all branches to the new remote:
+
+```
+cd <repo-clone-with-reunited-history>
+git remote add shadow-fork git@github.com:aliascash/shadow.git
+git checkout master
+git push --all shadow-fork
+git checkout develop
+git push --all shadow-fork
+git checkout develop_android
+git push --all shadow-fork
+git checkout master_android
+git push --all shadow-fork
+...
+```
+
+After the rename of the original repository to `alias-wallet-archive`, the forked Shadow repository was renamed to `alias-wallet`. With this all external references to the main repository stay intact. Now the new main repository contains the full history back to the real initial commit:
 
 ```
 commit 4405b78d6059e536c36974088a8ed4d9f0f29898
@@ -105,7 +125,8 @@ Date:   Sun Aug 30 03:46:39 2009 +0000
     First commit
 ```
 
-Also all the tags still exist but they have changed hashes because of the rewritten history and they contain no release artifacts as it's a "new" repository, even if the content is dated way back. The last step to do was to point from the now empty releases on the new repository to the releases on the archived repository. For this we put a link on all 3.x and 4.x releases, which point to the corresponding release on the archived repository.
+### Release artifacts
+All the tags still exist but they have changed hashes because of the rewritten history and they contain no release artifacts as it's a "new" repository, even if the content is dated way back. The last step to do was to point from the now empty releases on the new repository to the releases on the archived repository. For this we put a link on all 3.x and 4.x releases, which point to the corresponding release on the archived repository.
 
 The first release based on the reunited repository was 4.4.0 from 2021-??-?? and the artifacts of this release are located on the corresponding release tag as usual.
 
