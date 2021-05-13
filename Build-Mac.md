@@ -30,15 +30,9 @@ follow the steps below.
 * Install Boost and BerkeleyDB as described below.
 
 #### Boost
-We're using the latest Boost version but what brew will install per default
-is "too new" in regard to the supported Mac OS version. So Boost must be
-installed this way:
 
 ```
-curl -L \
-    https://bintray.com/homebrew/bottles/download_file?file_path=boost-1.74.0.high_sierra.bottle.tar.gz \
-    -o boost-1.74.0.high_sierra.bottle.tar.gz
-brew install -f boost-1.74.0.high_sierra.bottle.tar.gz
+brew install boost
 ```
 
 #### BerkeleyDB
