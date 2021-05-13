@@ -42,6 +42,20 @@ We need BerkeleyDB v4, so the installation must be pinned to this version:
 brew install berkeley-db@4
 ```
 
+#### wget
+To download required components during build:
+
+```
+brew install wget
+```
+
+#### cmake
+To build in general:
+
+```
+brew install cmake
+```
+
 ### <a name="qt"></a>Qt
 Qt SDK can be found at [https://www.qt.io/download-qt-installer](https://www.qt.io/download-qt-installer).
 Here are the components from Qt SDK that we really need to compile Alias wallet
