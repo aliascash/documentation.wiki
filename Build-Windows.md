@@ -8,6 +8,7 @@ follow the steps below.
   * [Visual Studio](#vs)
   * [Qt](#qt)
   * [VCPKG](#vcpkg)
+  * [unzip](#unzip)
 * [Build Alias Wallet](#build)
   * via [cmdline](#build-cmdline)
   * on [CLion](#build-clion)
@@ -47,6 +48,7 @@ perfectly fine to stay on the latest 5.12 version.
 
 ![Required Qt components](images/Qt_Windows.png)
 
+Also scroll down the list of components and under `Developer and Designer Tools` select `CMake ...` in the 64Bit version.
 
 
 ### <a name="vcpkg"></a>VCPKG
@@ -110,7 +112,7 @@ D:\coding\vcpkg> .\vcpkg.exe integrate install
 
 Subsequent executions could be done with normal user permissions.
 
-Now install the following packages:
+Now build and install the following packages. Patience please, this might take a long time:
 
 ```
 D:\coding\vcpkg> .\vcpkg.exe install berkeleydb boost leveldb openssl
@@ -151,6 +153,12 @@ Copy the folder D:\coding\vcpkg\buildtrees\boost-math\src\TEMP\math-boost-1.72.0
 level up, rename it to ost-1.72.0-2786b6df16 and restart the build.
 
 
+
+### <a name="unzip"></a>Install "unzip"
+Download and install [unzip](http://gnuwin32.sourceforge.net/packages/unzip.htm). Make sure, it's installation folder is in the `Path` environment variable, so `unzip` can be called right from the cmdline.
+
+
+
 ## <a name="build"></a>Build Alias Wallet
 ### Get sources
 At first clone the Alias wallet repository:
@@ -163,17 +171,17 @@ D:\coding> git clone https://github.com/aliascash/alias-wallet
 #### Setup environment
 You need to define the following environment variables:
 * `QTDIR` Pointing to the msvc directory within the Qt version to use
-* `VSDIR` Pointing to the Visual Studio installation directory
+* `VSDIR` Pointing to the Visual Studio installation directory up to the directory of the used edition like `community` or `enterprise`
 * `VCPKGDIR` Pointing to the root directory of your vcpkg clone
 * `CMAKEDIR` Pointing to the `bin` folder on the CMake installation to use.
-  The cmake binaries from vcpkg are perfectly fine, see example below.
+  The cmake binaries from Qt or vcpkg are perfectly fine, see example below.
 
 Example:
 ```
-QTDIR=C:\Qt\5.12.9\msvc2017_64
-VSDIR=C:\Program Files (x86)\Microsoft Visual Studio\2019
+QTDIR=C:\Qt\5.12.11\msvc2017_64
+VSDIR=C:\Program Files (x86)\Microsoft Visual Studio\2019\Community
 VCPKGDIR=D:\coding\vcpkg
-CMAKEDIR=D:\coding\vcpkg\downloads\tools\cmake-3.17.2-windows\cmake-3.17.2-win32-x86\bin
+CMAKEDIR=C:\Qt\Tools\CMake_64\bin
 ```
 
 #### Build
