@@ -198,7 +198,7 @@ the toolchain is configured as on the following screenshot:
 
 ![CLion Toolchain settings](images/Clion-Toolchain-Settings.png)
 
-Take special care of the path to the x86_64 version of Make, C and C++ compiler!
+Take special care of the path to the x86_64 version of C and C++ compiler. Additionally you should change the entry on `Make:` from *nmake* to *jom*! With *jom* you would have multithreaded builds, which is way faster than the singlethreaded *nmake*. If you installed vcpkg as described above, you can use `jom.exe` from there. The location is something like `...\vcpkg\downloads\tools\jom\jom-1.1.3\jom.exe` on your vcpkg location.
 
 Now open `File` > `Settings` > `Build, Execution, Deployment` > `CMake`, expand
 `CMake options` and put in the following content:
@@ -208,10 +208,13 @@ Now open `File` > `Settings` > `Build, Execution, Deployment` > `CMake`, expand
 -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=NEVER
 -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=NEVER
 -DENABLE_GUI=ON
--DQT_CMAKE_MODULE_PATH=C:\Qt\5.12.9\msvc2017_64\lib\cmake
+-DQT_CMAKE_MODULE_PATH=C:\Qt\5.12.11\msvc2017_64\lib\cmake
+-DCMAKE_BUILD_TYPE=Debug
 ```
 
 ![CLion Toolchain settings](images/Clion-CMake-Settings.png)
+
+After that you could hit `+` to add another entry, now with Name and Build type `Release`. Put in the same content as above but with `DCMAKE_BUILD_TYPE=Release`. Now you're able to build a debug and a release version.
 
 With a click on the "Build-Hammer", you can trigger the build:
 
