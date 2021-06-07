@@ -27,33 +27,25 @@ follow the steps below.
 ### <a name="homebrew"></a>Homebrew
 
 * See https://brew.sh/ and install according to the description there.
-* Install Boost and BerkeleyDB as described below.
+* Install further packages as described below.
 
-#### Boost
+#### Runtime dependencies
 
-```
-brew install boost
-```
-
-#### BerkeleyDB
-We need BerkeleyDB v4, so the installation must be pinned to this version:
+* BerkeleyDB (We need BerkeleyDB v4, so the installation must be pinned to this version)
+* Boost
+* OpenSSL
 
 ```
-brew install berkeley-db@4
+brew install berkeley-db@4 boost openssl
 ```
 
-#### wget
-To download required components during build:
+#### Build tools
+
+* cmake
+* wget (To download required components during build)
 
 ```
-brew install wget
-```
-
-#### cmake
-To build in general:
-
-```
-brew install cmake
+brew install cmake wget
 ```
 
 ### <a name="qt"></a>Qt
@@ -126,12 +118,14 @@ Open `CLion` > `Preferences` > `Build, Execution, Deployment` > `CMake`, expand
 -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=NEVER
 -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=NEVER
 -DENABLE_GUI=ON
--DQT_CMAKE_MODULE_PATH=/<your-path-to-qt>/Qt/5.12.9/clang_64/lib/cmake
+-DQT_CMAKE_MODULE_PATH=/<your-path-to>/Qt/5.12.10/clang_64/lib/cmake
+-DBOOST_INCLUDEDIR=/usr/local/Cellar/boost/1.76.0/include
+-DBOOST_LIBRARYDIR=/usr/local/Cellar/boost/1.76.0/lib
 -DBerkeleyDB_ROOT_DIR=/usr/local/opt/berkeley-db@4
 -DBERKELEYDB_INCLUDE_DIR=/usr/local/opt/berkeley-db@4/include
--Dleveldb_DIR=cmake-build-cmdline-mac/local/lib/cmake/leveldb
--DLEVELDB_INCLUDE_DIR=../cmake-build-cmdline-mac/local/include
--DOPENSSL_ROOT_DIR=cmake-build-cmdline-mac/usr/local/lib;cmake-build-cmdline-mac/usr/local/include
+-Dleveldb_DIR=/<your-path-to>/alias-wallet/cmake-build-cmdline-mac/local/lib/cmake/leveldb
+-DLEVELDB_INCLUDE_DIR=/<your-path-to>/alias-wallet/cmake-build-cmdline-mac/local/include
+-DOPENSSL_ROOT_DIR=/usr/local/Cellar/openssl@1.1/1.1.1k/lib;/usr/local/Cellar/openssl@1.1/1.1.1k/include
 -DCMAKE_BUILD_TYPE=Debug
 ```
 
