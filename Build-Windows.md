@@ -60,38 +60,12 @@ At first change to your desired directory and clone VCPKG Git repository:
 D:\coding> git clone https://github.com/Microsoft/vcpkg.git
 ```
 
-Before building the required vcpkg components, you need to define the following
-environment variable, to enable build in 64Bit:
+If you want to build *only the x64 version* of the wallet, you need to define the following
+environment variable:
 
 `VCPKG_DEFAULT_TRIPLET=x64-windows`
 
-Now enable deprecated functions on OpenSSL. To do so, modify `ports/openssl-windows/portfile.cmake`
-by replacing the block
-
-```
-set(CONFIGURE_COMMAND ${PERL} Configure
-    enable-static-engine
-    enable-capieng
-    no-ssl2
-    -utf-8
-    ${OPENSSL_SHARED}
-)
-```
-
-with this one:
-
-```
-set(CONFIGURE_COMMAND ${PERL} Configure
-    enable-deprecated                         <-- Add this entry
-    enable-static-engine
-    enable-capieng
-    no-ssl2
-    -utf-8
-    ${OPENSSL_SHARED}
-)
-```
-
-Should be around line 38.
+That will disable the build of the x86 vcpkg packages.
 
 **Important:** For all the next steps on vcpkg, you need to use `Start menu` >
 `Visual Studio 2019` > `x64 Native Tools Command Prompt for VS 2019` for all the next steps!
@@ -117,6 +91,8 @@ Now build and install the following packages. Patience please, this might take a
 ```
 D:\coding\vcpkg> .\vcpkg.exe install berkeleydb boost leveldb openssl
 ```
+
+This command will build all required dependencies and depending on the power of your machine, it might take several hours.
 
 In case you hit this build error on boost-math:
 ```
@@ -170,9 +146,9 @@ D:\coding> git clone https://github.com/aliascash/alias-wallet
 ### <a name="build-cmdline"></a>Build on cmdline
 #### Setup environment
 You need to define the following environment variables:
-* `QTDIR` Pointing to the msvc directory within the Qt version to use
-* `VSDIR` Pointing to the Visual Studio installation directory up to the directory of the used edition like `community` or `enterprise`
-* `VCPKGDIR` Pointing to the root directory of your vcpkg clone
+* `QTDIR` Pointing to the msvc directory within the Qt version to use.
+* `VSDIR` Pointing to the Visual Studio installation directory up to the directory of the used edition like `community` or `enterprise`.
+* `VCPKGDIR` Pointing to the root directory of your vcpkg clone.
 * `CMAKEDIR` Pointing to the `bin` folder on the CMake installation to use.
   The cmake binaries from Qt or vcpkg are perfectly fine, see example below.
 
@@ -184,13 +160,34 @@ VCPKGDIR=D:\coding\vcpkg
 CMAKEDIR=C:\Qt\Tools\CMake_64\bin
 ```
 
+If you're building for Win32 aka x86, you also need to define these variables:
+
+* `QTDIR_x86` Pointing to the x86 msvc directory within the Qt version to use
+* `CMAKEDIR_x86` Pointing to the `bin` folder on the CMake installation to use. Might work if you use the same CMake installation as defined with `CMAKEDIR`.
+
+Example:
+```
+QTDIR_x86=C:\Qt\5.12.11\msvc2017
+CMAKEDIR_x86=C:\Qt\Tools\CMake_32\bin
+```
+
+
+
 #### Build
 To build, just open a cmd window, cd into the Git clone of alias-wallet repository and
 start the Windows build script:
 ```
 D:\coding> scripts\cmake-build-win.bat
 ```
-The build result could be found on the folder `build/Alias` inside of the Git clone.
+The build result could be found on the folder `build/delivery/Alias` inside of the Git clone.
+
+To build the Win32 aka x86 version, just use the corresponding build script:
+```
+D:\coding> scripts\cmake-build-win-x86.bat
+```
+The build result could be found on the folder `build-x86/delivery/Alias` inside of the Git clone.
+
+
 
 ### <a name="build-clion">Build with CLion
 Go to `File` > `Settings` > `Build, Execution, Deployment` > `Toolchains` and make sure
@@ -222,6 +219,6 @@ With a click on the "Build-Hammer", you can trigger the build:
 
 ## Library Notes
 
-During the build the archive https://github.com/aliascash/resources/raw/master/resources/Tor.libraries.Win64.zip
-will be downloaded and extracted. It contains the Tor binary and it's libraries. The archive is installed beside
-the Alias binary and required on runtime.
+During the build the archives https://github.com/aliascash/resources/raw/master/resources/Tor.libraries.Win64.zip and https://github.com/aliascash/resources/raw/master/resources/VCRuntime.libraries.Win64.zip will be downloaded and extracted. They contain the Tor binary and it's libraries as well as some required runtime libraries to execute the wallet.
+
+If you build the Win32 aka x86 version, the corresponding counterparts of these two archives will be used of course.
