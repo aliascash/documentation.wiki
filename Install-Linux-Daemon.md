@@ -1,12 +1,14 @@
-# How to install Alias wallet daemon and Shell-UI on x86-64 Linux
+# How to install Alias wallet daemon and Shell-UI on Linux
 
 In the following a description on how to install Alias daemon and UI wallet.
 
-The following documentation is based on an Ubuntu 20.04 installation named
-`myStaker` and should easily be adoptable to other x86-64 Linux systems.
+The following documentation is based on an Ubuntu 20.04 installation named `myStaker` and should easily be adoptable to other x86-64 Linux systems.
 
-Please note the prompts before each command as they states as which user
-the commands should be executed.
+Please note the prompts before each command as they states as which user the commands should be executed.
+
+## Usage on Raspberry Pi
+
+This documentation should also be usable on Raspberry Pi systems, as long as they are based on 64Bit Raspberry Pi OS. All of the cmds below, which are executed as `root`, needs to be prefixed with `sudo` to gain proper permissions. The default account on a Raspberry Pi OS is `pi`.
 
 ## Preparing system
 
@@ -17,7 +19,7 @@ root@myStaker:~# apt-get update -y && apt-get upgrade -y
 ```
 
 ### Without Graphical UI but Shell-UI
-Install some dependencies and convenience tools
+Install some dependencies and convenience tools:
 
 ```
 root@myStaker:~# apt-get install -y --no-install-recommends \
@@ -31,25 +33,15 @@ root@myStaker:~# apt-get install -y --no-install-recommends \
     unzip \
     wget
 ```
-Alias has only one requirement: Tor. All other packages are required for
-the installation or as they are used by the Shell-UI.
+Alias has only one requirement: Tor. All other packages are required for the installation or as they are used by the Shell-UI.
 
-**A Hint regarding Tor:** The Tor version must be at least 0.4.x! You can check
-this on the cmdline with `tor --version`. So i. e. if you're on Debian Stretch,
-you need to install Tor from Stretch-Backports as the default version is 0.3.x,
-which is too old.
+**A Hint regarding Tor:** The Tor version must be at least 0.4.x! You can check this on the cmdline with `tor --version`. So i. e. if you're on Debian Stretch, you need to install Tor from Stretch-Backports as the default version is 0.3.x, which is too old.
 
 ## Install Alias binaries
 
-To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon)
-just extract the downloaded archive on the filesystem root. The archive contains
-the proper directory structure, so the binaries will be located below `/usr/local/bin/`.
-Please note to update the used download URL with the current download URL!
+To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon) just extract the downloaded archive on the filesystem root. The archive contains the proper directory structure, so the binaries will be located below `/usr/local/bin/`. Please note to update the used download URL with the current download URL!
 
-The binaries are static in the sense of their requirements but there are
-still dedicated versions for the supported Linux distribution. Don't forget
-to replace the download url below with the corresponding one for your system,
-you can find them on https://alias.cash/wallets
+The binaries are static in the sense of their requirements but there are still dedicated versions for the supported Linux distribution. Don't forget to replace the download url below with the corresponding one for your system, you can find them on https://alias.cash/wallets
 
 ```
 root@myStaker:~# cd /tmp/
@@ -81,8 +73,7 @@ root@myStaker:~#
 
 ## Setup Shell-UI
 
-Clone the Shell-UI right from GitHub. Don't forget to switch to the
-`staker` account!
+Clone the Shell-UI right from GitHub. Don't forget to switch to the `staker` account!
 
 ```
 root@myStaker:~# su - staker
@@ -122,8 +113,7 @@ After the next login as `staker` you have the following aliases available:
 * `wallet-stop` - Stop the Alias wallet daemon
 * `wallet-status` - Check if the daemon is running
 
-Don't worry if some of them fail at the moment. We're not finished with
-the setup! ;-)
+Don't worry if some of them fail at the moment. We're not finished with the setup! ;-)
 
 ## Install bootstrap blockchain data
 
@@ -145,8 +135,7 @@ staker@myStaker:~/.aliaswallet$
 
 ## Create service
 
-Now we create the service, to handle the daemon properly during system
-startup, shutdown, reboot etc.
+Now we create the service, to handle the daemon properly during system startup, shutdown, reboot etc.
 
 Start your favourite editor ...
 
@@ -229,8 +218,7 @@ staker  ALL=(ALL) NOPASSWD: ALL         <-- Add this line
 
 ## Start Shell-UI wallet
 
-On the cmdline (a terminal) and as `staker` you can just type `ui`. At
-first run you will see some notes regarding initial steps:
+On the cmdline (a terminal) and as `staker` you can just type `ui`. At first run you will see some notes regarding initial steps:
 
 ```
 staker@myStaker:~$ ui
@@ -243,23 +231,13 @@ Warning: =============================================================
 Info   : Press return to continue
 ```
 
-After pressing `Return` the Shell-UI will start together with the initial
-start of the Alias daemon. This initial start might take some time
-as the daemon must catch up the time difference since bootstrap creation.
+After pressing `Return` the Shell-UI will start together with the initial start of the Alias daemon. This initial start might take some time as the daemon must catch up the time difference since bootstrap creation.
 
 ## Some words regarding `wallet.dat`
-You might stop the wallet now using the corresponding option during exit
-of the Shell-UI or using the alias `wallet-stop` on the cmdline and
-install your existing `wallet.dat` file.
+You might stop the wallet now using the corresponding option during exit of the Shell-UI or using the alias `wallet-stop` on the cmdline and install your existing `wallet.dat` file.
 
-At the moment it's not possible to use seed words on Shell-UI, so if you
-need to create a wallet using your seedwords, you need to copy your
-`wallet.dat` from a different machine, where you could use the Alias
-wallet with the Qt-UI.
+At the moment it's not possible to use seed words on Shell-UI, so if you need to create a wallet using your seedwords, you need to copy your `wallet.dat` from a different machine, where you could use the Alias wallet with the Qt-UI.
 
-If you're walking through this guide on a Linux machine with already
-installed graphical user interface, you could just start the graphical
-Alias wallet by typing `aliaswallet` on a terminal. There you can
-also use the seedwords feature to re-generate your `wallet.dat` file.
+If you're walking through this guide on a Linux machine with already installed graphical user interface, you could just start the graphical Alias wallet by typing `aliaswallet` on a terminal. There you can also use the seedwords feature to re-generate your `wallet.dat` file.
 
 Happy staking! :-)

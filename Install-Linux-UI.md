@@ -49,15 +49,9 @@ See https://2019.www.torproject.org/docs/debian.html.en for other systems.
 
 ## Install Alias binaries
 
-To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon)
-just extract the downloaded archive on the filesystem root. The archive contains
-the proper directory structure, so the binaries will be located below `/usr/local/bin/`.
-Please note to update the used download URL with the current download URL!
+To install the two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon) just extract the downloaded archive on the filesystem root. The archive contains the proper directory structure, so the binaries will be located below `/usr/local/bin/`. Please note to update the used download URL with the current download URL!
 
-The binaries are static in the sense of their requirements but there are
-still dedicated versions for the supported Linux distribution. Don't forget
-to replace the download url below with the corresponding one for your system,
-you can find them on https://alias.cash/wallets
+The binaries are static in the sense of their requirements but there are still dedicated versions for the supported Linux distribution. Don't forget to replace the download url below with the corresponding one for your system, you can find them on https://alias.cash/wallets
 
 ```sh
 root@myStaker:~# cd /tmp/
