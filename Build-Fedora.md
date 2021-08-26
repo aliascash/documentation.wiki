@@ -24,7 +24,6 @@ dnf install -y \
     libcap-devel \
     libseccomp-devel \
     make \
-    mc \
     openssh-clients \
     patch \
     pkg-config \
@@ -41,8 +40,6 @@ dnf install -y \
     qt5-qtwebview-devel \
     wget
 ```
-
-The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
 See up2date list of build time dependencies on corresponding [Dockerfile](https://github.com/aliascash/alias-wallet-builder/blob/develop/Fedora/Dockerfile),
 which is used to build Alias on our [Continuous Integration](https://ci.alias.cash/job/Alias/job/alias-wallet/) system.

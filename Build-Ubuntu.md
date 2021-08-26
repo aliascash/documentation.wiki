@@ -40,7 +40,6 @@ apt-get install -y --no-install-recommends \
     libz-dev \
     locales \
     make \
-    mc \
     openssh-client \
     pkg-config \
     qt5-default \
@@ -50,8 +49,6 @@ apt-get install -y --no-install-recommends \
     qtwebengine5-dev \
     wget
 ```
-
-The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
 See up2date list of build time dependencies on corresponding [Dockerfiles](https://github.com/aliascash/alias-wallet-builder/blob/develop/Ubuntu/),
 which we use to build Alias on our [Continuous Integration](https://ci.alias.cash/job/Alias/job/alias-wallet/) system.

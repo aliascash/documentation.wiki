@@ -40,7 +40,6 @@ apt-get install -y --no-install-recommends \
     libtool \
     locales \
     make \
-    mc \
     openssh-client \
     pkg-config \
     qt5-default \
@@ -49,7 +48,6 @@ apt-get install -y --no-install-recommends \
     qtwebengine5-dev \
     wget
 ```
-The package *mc* (Midnight Commander) is there just for convenience. ;-)
 
 
 ### Debian Stretch
