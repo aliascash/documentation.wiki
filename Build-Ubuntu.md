@@ -18,14 +18,14 @@ Install build time dependencies:
 apt-get install -y --no-install-recommends \
     autoconf \
     automake \
-    autopoint \
     build-essential \
     ca-certificates \
-    cmake \
     g++ \
+    gpg \
     git \
     less \
     libcap-dev \
+    libevent-dev \
     libqt5network5 \
     libqt5quick5 \
     libqt5quickwidgets5 \
@@ -47,16 +47,22 @@ apt-get install -y --no-install-recommends \
     qttools5-dev \
     qttools5-dev-tools \
     qtwebengine5-dev \
-    wget
+    software-properties-common \
+    wget \
 ```
 
 See up2date list of build time dependencies on corresponding [Dockerfiles](https://github.com/aliascash/alias-wallet-builder/blob/develop/Ubuntu/),
-which we use to build Alias on our [Continuous Integration](https://ci.alias.cash/job/Alias/job/alias-wallet/) system.
+which we use to build Alias with [Github-Actions](https://github.com/aliascash/alias-wallet/actions).
+
+## CMake
+
+### Ubuntu 18.x
+### Ubuntu 20.x
 
 ## Build
 
 To build Alias you need to do the same steps as we do using Docker.
-The latest version can be found [here](https://github.com/aliascash/alias-wallet/blob/develop/Docker/Ubuntu/Dockerfile_19_10_noUpload).
+The latest version can be found [here](https://github.com/aliascash/alias-wallet/blob/develop/Docker/Ubuntu/Dockerfile_20_10_noUpload).
 
 * Clone the Git repository and cd into the directory
   ```
@@ -65,8 +71,14 @@ The latest version can be found [here](https://github.com/aliascash/alias-wallet
   ```
 * Perform the build
   ```
-  » ./scripts/cmake-build.sh -g
+  » ./scripts/cmake-build.sh -g -s
   ```
+
+Used options:
+* `-g` to build the graphical UI
+* `-s` to use Qt from the system
+
+Use option `-h` to see the full list of available options.
 
 The two binaries `aliaswallet` (UI) and `aliaswalletd` (daemon) can be
 found in the directory `cmake-build-cmdline/aliaswallet/src/` afterwards.
