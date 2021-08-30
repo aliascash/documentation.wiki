@@ -128,7 +128,7 @@ Date:   Sun Aug 30 03:46:39 2009 +0000
 ### Release artifacts
 All the tags still exist but they have changed hashes because of the rewritten history and they contain no release artifacts as it's a "new" repository, even if the content is dated way back. The last step to do was to point from the now empty releases on the new repository to the releases on the archived repository. For this we put a link on all 3.x and 4.x releases, which point to the corresponding release on the archived repository.
 
-The first release based on the reunited repository was 4.4.0 from 2021-??-?? and the artifacts of this release are located on the corresponding release tag as usual.
+The first release based on the reunited repository was 4.4.0 from 2021-08-25 and the artifacts of this release are located on the corresponding release tag as usual.
 
 ### Issues
 
