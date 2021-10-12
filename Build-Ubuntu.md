@@ -57,7 +57,19 @@ which we use to build Alias with [Github-Actions](https://github.com/aliascash/a
 ## CMake
 
 ### Ubuntu 18.x
+Install CMake from Kitware as distro package is too old
+```
+wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
+apt-add-repository 'deb https://apt.kitware.com/ubuntu/ bionic main'
+apt-get update -y
+apt-get install -y cmake
+```
+
 ### Ubuntu 20.x
+
+```
+apt-get install -y cmake
+```
 
 ## Build
 
