@@ -28,6 +28,7 @@ root@myStaker:~# apt-get install -y --no-install-recommends \
     curl \
     dialog \
     git \
+    jq \
     mc \
     tor \
     unzip \
